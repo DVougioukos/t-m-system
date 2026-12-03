@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice (discrepancy) · ConTrack</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#141A2E;background:#F4F5F9;font-size:14px;line-height:1.45}
+a{color:#B0005A}a:hover{color:#8A0047}
+h1,h2,h3,p{margin:0}
+.app{display:flex;height:100vh;overflow-y:auto;overflow-x:hidden}
+.side{flex:0 0 100px;position:sticky;top:0;z-index:40;height:100vh}
+.main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.sp{position:absolute;top:12px;left:12px;bottom:12px;width:76px;border-radius:20px;border:1px solid rgba(255,255,255,.09);box-shadow:0 8px 28px rgba(10,13,24,.28);background:#172036;color:#D5D8E2;padding:18px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:width .22s ease,box-shadow .22s ease}
+.side:hover .sp,.side:focus-within .sp{width:264px;box-shadow:12px 0 36px rgba(0,0,0,.45)}
+.lbl{opacity:0;white-space:nowrap;transition:opacity .16s ease}
+.side:hover .lbl,.side:focus-within .lbl{opacity:1}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 2px 14px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.logo{width:44px;height:44px;flex:none;display:block}
+.bt{color:#fff;font-weight:750;font-size:19px;letter-spacing:-.02em;line-height:1.1}.bt span{color:#FF5CA8}
+.ng{height:26px;margin-top:16px;display:flex;align-items:flex-end;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8C93AA;padding:0 12px 4px;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav a{position:relative;display:flex;align-items:center;gap:14px;padding:0 14px;height:44px;border-radius:10px;color:#D5D8E2;text-decoration:none;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav a.on{background:#CC0066;color:#fff}
+.nav a .ico{width:20px;height:20px}
+.cnt{margin-left:auto;font-size:12px;font-weight:600;background:rgba(255,255,255,.14);padding:1px 8px;border-radius:99px}
+.pip{position:absolute;left:31px;top:9px;width:8px;height:8px;border-radius:50%;background:#FF5CA8;box-shadow:0 0 0 2px #172036;transition:opacity .16s}
+.nav a.on .pip{background:#fff;box-shadow:0 0 0 2px #CC0066}
+.side:hover .pip,.side:focus-within .pip{opacity:0}
+.me{display:flex;gap:12px;align-items:center;padding:14px 4px 0;border-top:1px solid rgba(255,255,255,.1)}
+.av{width:32px;height:32px;border-radius:50%;background:#2A3560;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
+.av.l{background:#E7EAF3;color:#2A3560}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 32px;background:#fff;border-bottom:1px solid #E3E6EE}
+.srch{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1px solid #DADEE8;border-radius:10px;padding:0 12px;height:40px;background:#F8F9FC;color:#586176;max-width:520px}
+.srch input{border:0;background:transparent;font:inherit;flex:1;outline:none;color:#141A2E;min-width:0}
+.content{padding:20px 32px 40px;display:flex;flex-direction:column;gap:20px;width:100%;flex:1}
+.grow{flex:1 1 auto}
+.cols.grow{align-items:stretch}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.crumb{font-size:13px;color:#586176;margin-bottom:4px}
+.crumb a{color:#586176}
+h1{font-size:26px;font-weight:700;letter-spacing:-.015em}
+.sub{margin-top:4px;color:#586176}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;border:1px solid #D5D9E4;background:#fff;color:#141A2E;white-space:nowrap}
+.btn:hover{background:#F4F5F9;color:#141A2E}
+.btn.p{background:#CC0066;border-color:#CC0066;color:#fff}.btn.p:hover{background:#A80054;color:#fff}
+.btn.dk{background:#141A2E;border-color:#141A2E;color:#fff}.btn.dk:hover{background:#2A3560;color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px;border-radius:8px}
+.btn.gh{border-color:transparent;background:transparent}
+.btn.soft{background:#F0F2F8;border-color:#F0F2F8;color:#172036;gap:4px}.btn.soft:hover{background:#E3E7F1;border-color:#E3E7F1;color:#172036}
+.btn.gh:hover{background:#EEF0F5}
+.card{background:#fff;border:1px solid #E3E6EE;border-radius:14px;padding:20px}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ch h2{font-size:16px;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid #E3E6EE;border-radius:14px;padding:16px 18px;text-decoration:none;color:#141A2E;display:flex;flex-direction:column;gap:4px}
+a.kpi:hover{border-color:#CC0066;color:#141A2E}
+.kl{font-size:13px;color:#586176;font-weight:500}
+.kv{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ks{font-size:12.5px;color:#586176}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+.t th{text-align:left;font-weight:600;color:#586176;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid #E3E6EE;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #EEF0F5;vertical-align:middle;white-space:nowrap}
+.t tr:last-child td{border-bottom:0}
+.t .n{text-align:right;font-variant-numeric:tabular-nums}
+.t a.rl{color:#141A2E;font-weight:600;text-decoration:none}.t a.rl:hover{color:#B0005A;text-decoration:underline}
+.t tr.sel td{background:#FDF2F7}
+.mut{color:#586176}.sm{font-size:12.5px}.b6{font-weight:600}.num{font-variant-numeric:tabular-nums}
+.b{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b.ok{background:#E3F4EA;color:#17633D}.b.warn{background:#FFF1D6;color:#8A4B00}.b.bad{background:#FDE7E5;color:#A3241A}.b.info{background:#E7EEFB;color:#1E4FA3}.b.neu{background:#EEF0F5;color:#454D63}.b.ai{background:#FCE6F1;color:#A3004F}.b.inv{background:#EDE9FE;color:#5B21B6}
+.bar{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:80px}
+.bar>span{display:block;height:100%;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:#141A2E;border-color:#141A2E;color:#fff}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #E3E6EE;flex-wrap:wrap}
+.tab{background:none;border:0;font:inherit;font-weight:600;color:#586176;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
+.tab.on{color:#141A2E;border-bottom-color:#CC0066}
+.fl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fl label,.lab{font-size:12.5px;font-weight:600;color:#454D63}
+.in{height:40px;border:1px solid #D5D9E4;border-radius:10px;padding:0 12px;font:inherit;color:#141A2E;background:#fff;width:100%}
+textarea.in{height:84px;padding:10px 12px;resize:vertical}
+.in.warn{border-color:#E0A33A;background:#FFFBF2}
+.drop{border:1.5px dashed #C3C8D6;border-radius:12px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:#586176;background:#FAFBFD}
+.kvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.kvl .k{font-size:12px;color:#586176;font-weight:500}.kvl .v{font-weight:650;margin-top:2px}
+.ico{flex:none}
+.doc{background:#fff;border:1px solid #E3E6EE;border-radius:10px;box-shadow:0 1px 3px rgba(17,25,54,.08);padding:28px;font-size:12px;color:#454D63;display:flex;flex-direction:column;gap:10px}
+.ln{height:7px;background:#E9EBF1;border-radius:4px}
+.hl{background:#FCE6F1;outline:1.5px solid #E58AB8;border-radius:4px;padding:2px 6px;color:#141A2E;font-weight:600}
+.hlw{background:#FFF1D6;outline:1.5px solid #E0A33A;border-radius:4px;padding:2px 6px;color:#141A2E;font-weight:600}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #EEF0F5}
+.li:last-child{border-bottom:0}
+.eqrows .li{height:68px;padding:0}
+.overlay{position:fixed;inset:0;background:rgba(17,25,54,.45);display:flex;align-items:flex-start;justify-content:center;padding:72px 16px;z-index:50}
+.rmchan{display:flex;gap:8px;flex-wrap:wrap}.rmchan span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#F0F2F8;color:#33405C;font-size:13px;font-weight:600}
+.rmbody{white-space:pre-wrap;background:#F7F8FB;border:1px solid #E3E7EF;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.55;color:#141A2E;max-height:240px;overflow:auto}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:560px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 60px rgba(17,25,54,.3)}
+.botfab{position:fixed;right:24px;bottom:24px;width:56px;height:56px;border-radius:999px;background:#CC0066;color:#fff;border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(204,0,102,.35);cursor:pointer;z-index:45}
+.botfab:hover{background:#B0005A}
+.botp{position:fixed;right:24px;bottom:92px;width:380px;height:520px;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(17,25,54,.3);border:1px solid #E3E7EF;display:flex;flex-direction:column;overflow:hidden;z-index:45}
+.both{background:#172036;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.botm{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#F7F8FB}
+.botm .msg{max-width:82%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.botsug{display:flex;flex-wrap:wrap;gap:6px}
+.botsug button{border:1px solid #E3E7EF;background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;color:#33405C;cursor:pointer}
+.botin{display:flex;gap:8px;padding:12px;border-top:1px solid #E3E7EF;background:#fff}
+.toast{position:fixed;right:96px;bottom:24px;background:#141A2E;color:#fff;padding:14px 18px;border-radius:12px;display:flex;gap:10px;align-items:center;z-index:60;max-width:440px;box-shadow:0 10px 30px rgba(17,25,54,.3)}
+.seg{display:inline-flex;background:#EEF0F5;border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-weight:600;font-size:13px;padding:0 14px;height:34px;border-radius:8px;color:#454D63;cursor:pointer}
+.seg button.on{background:#fff;color:#141A2E;box-shadow:0 1px 2px rgba(17,25,54,.14)}
+.steps{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+.step{display:flex;align-items:center;gap:10px;font-weight:600;color:#586176;background:none;border:0;font:inherit;font-weight:600;cursor:pointer;padding:0;min-height:44px}
+.sn{width:28px;height:28px;border-radius:50%;border:1.5px solid #C3C8D6;display:flex;align-items:center;justify-content:center;font-size:13px;background:#fff}
+.step.on{color:#141A2E}.step.on .sn{background:#CC0066;border-color:#CC0066;color:#fff}
+.step.done{color:#141A2E}.step.done .sn{background:#141A2E;border-color:#141A2E;color:#fff}
+.conf{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.conf.hi{background:#E3F4EA;color:#17633D}.conf.md{background:#FFF1D6;color:#8A4B00}
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:10px;font-size:13px}
+.note.bad{background:#FDE7E5;color:#7D1C14}.note.warn{background:#FFF6E3;color:#6B3A00}.note.ok{background:#E3F4EA;color:#124D30}.note.info{background:#EDF2FC;color:#1A3F80}.note.ai{background:#FDF0F6;color:#7A003B}
+.tl{display:flex;flex-direction:column;gap:0}
+.tli{display:flex;gap:12px;padding-bottom:16px;position:relative}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:#C3C8D6}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cd{height:38px;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.hdr{color:#fff;margin:0 0 0 -100px;background-color:#172036;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:18px 18px;padding:18px 32px 24px 132px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;z-index:30;box-shadow:0 6px 18px rgba(23,32,54,.18)}
+.bc ol{list-style:none;margin:0 0 0 -10px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.bc li{display:flex;align-items:center}
+.bc a,.bc li>span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 10px;border-radius:9px;font-size:13px;font-weight:500;color:#B9BFD3;text-decoration:none}
+.bc a:hover{background:rgba(255,255,255,.1);color:#fff}
+.bc .bcur{background:rgba(255,255,255,.14);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.bc .bsep{color:#7880A0}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hchip{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:#D5D9E8;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:0 14px;height:40px}
+.hdr .srch{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#B9BFD3;max-width:420px;border-radius:12px}
+.hdr .srch input{color:#fff}.hdr .srch input::placeholder{color:#A0A7BF}
+.hdr .srch:focus-within{border-color:#FF5CA8;box-shadow:0 0 0 3px rgba(255,92,168,.18)}
+.hbtn{position:relative;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.15)}
+.hdot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#FF5CA8;box-shadow:0 0 0 2px #172036}
+.hdr h1{color:#fff;font-size:32px;font-weight:750;letter-spacing:-.025em}
+.hdr .sub{color:#C3C8D9}
+.hdr .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.hdr .btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.hdr .btn.p{background:#CC0066;border-color:#CC0066}.hdr .btn.p:hover{background:#E0007A}
+.hdr .btn.dk{background:#fff;border-color:#fff;color:#171D30}.hdr .btn.dk:hover{background:#E9EBF1;color:#171D30}
+.hdr .btn.gh{background:transparent;border-color:transparent}
+.hdr .b.neu{background:rgba(255,255,255,.12);color:#E1E4EE}
+.hdr .b.ok{background:rgba(31,157,92,.24);color:#9BE7BC}.hdr .b.bad{background:rgba(217,45,32,.26);color:#FFBDB6}.hdr .b.warn{background:rgba(224,163,58,.24);color:#FFD592}.hdr .b.info{background:rgba(59,116,214,.3);color:#C3D5F8}
+.content{margin-top:0}
+.mpick{display:inline-flex;align-items:center;height:40px;background:#fff;border:1px solid #D5D9E4;border-radius:12px;box-shadow:0 1px 2px rgba(17,25,54,.05);overflow:hidden}
+.mp-arrow{width:38px;height:100%;border:0;background:transparent;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.mp-arrow:hover{background:#F4F5F9;color:#141A2E}
+.mp-mid{display:inline-flex;align-items:center;gap:8px;height:100%;padding:0 6px 0 12px;border-left:1px solid #E3E6EE;border-right:1px solid #E3E6EE;color:#586176}
+.mp-mid select{border:0;background:transparent;font:inherit;font-weight:650;color:#141A2E;cursor:pointer;padding-right:4px;outline:none}
+.hdr .mpick{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);box-shadow:none}
+.hdr .mp-arrow{color:#D5D9E8}.hdr .mp-arrow:hover{background:rgba(255,255,255,.12);color:#fff}
+.hdr .mp-mid{border-color:rgba(255,255,255,.16);color:#B9BFD3}
+.hdr .mp-mid select{color:#fff}.hdr .mp-mid select option{color:#141A2E}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #EEF0F5}
+.srow.sub{padding:8px 0;border-bottom:0}
+.tg{position:relative;width:44px;height:26px;flex:none;border-radius:99px;border:0;background:#D5D9E4;cursor:pointer;transition:background .15s}
+.tg span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(17,25,54,.25);transition:left .15s}
+.tg.on{background:#CC0066}.tg.on span{left:21px}
+.tg.sm{width:36px;height:22px}.tg.sm span{width:16px;height:16px}.tg.sm.on span{left:17px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+</style>
+</helmet>
+<div class="app">
+<aside class="side" aria-label="Main navigation">
+<div class="sp">
+<a class="brand" href="Main.dc.html" style="text-decoration: none"><svg class="logo" viewBox="0 0 44 44" role="img" aria-label="ConTrack logo"><rect width="44" height="44" rx="12" fill="#CC0066"></rect><path d="M13 8.5h10.5l6 6V22M20 35.5h-7a2 2 0 0 1-2-2v-23a2 2 0 0 1 2-2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path><path d="M23.5 8.5v6h6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"></path><path d="M15 18.5h8M15 23h5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"></path><circle cx="29" cy="30" r="8.5" fill="#0D111E"></circle><circle cx="29" cy="30" r="5" fill="none" stroke="#5A2440" stroke-width="2.4"></circle><path d="M29 25a5 5 0 1 1-5 5" fill="none" stroke="#FF9BCB" stroke-width="2.4" stroke-linecap="round"></path></svg><span class="lbl"><span class="bt">Con<span>Track</span></span><span style="display: block; font-size: 12px; color: #8C93AA; margin-top: 2px">T&amp;M Management Hub</span></span></a>
+<nav class="nav" aria-label="Main">
+<div class="ng"><span class="lbl">Workspace</span></div>
+<a href="Main.dc.html" aria-label="Overview"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span class="lbl">Overview</span></a>
+<div class="ng"><span class="lbl">Records</span></div>
+<a href="Contracts.dc.html" aria-label="Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Contracts</span></a>
+<a href="Suppliers.dc.html" aria-label="Suppliers"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Suppliers</span></a>
+<div class="ng"><span class="lbl">Operations</span></div>
+<a href="Timesheets.dc.html" aria-label="Timesheets"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lbl">Timesheets</span><span class="cnt lbl">5</span><span class="pip" aria-hidden="true"></span></a>
+<a href="Invoices.dc.html" class="on" aria-current="page" aria-label="Invoices"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span class="lbl">Invoices</span><span class="cnt lbl">3</span><span class="pip" aria-hidden="true"></span></a>
+<div class="ng"><span class="lbl">Evidence</span></div>
+<a href="History.dc.html" aria-label="Historical data"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="5" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg><span class="lbl">Historical data</span></a>
+</nav>
+<div class="me"><span class="av" style="width: 44px; height: 44px; background: #3A4670">AM</span><div class="lbl"><div style="color: #fff; font-weight: 600; font-size: 13px">Alex Morgan</div><div style="font-size: 12px; color: #8C93AA">Admin</div></div></div>
+</div>
+</aside>
+<main class="main">
+<header class="hdr">
+<div class="hrow">
+<nav class="bc" aria-label="Breadcrumb"><ol><li><a href="Main.dc.html"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span>Overview</span></a></li><li class="bsep" aria-hidden="true"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li><li><a href="Invoices.dc.html"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Invoices</span></a></li><li class="bsep" aria-hidden="true"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li><li><span class="bcur" aria-current="page"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>INV-BP-2026-118</span></span></li></ol></nav>
+<div class="row" style="margin-left: auto; flex: 1 1 320px; justify-content: flex-end">
+<span class="hchip"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>30 Nov 2026 · October Cycle</span>
+
+<button class="hbtn" aria-label="Notifications, 5 new"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="hdot" aria-hidden="true"></span></button>
+</div>
+</div>
+<div class="ph">
+<div>
+<div class="row" style="gap: 12px"><h1>INV-BP-2026-118</h1><span class="b bad">Discrepancy</span></div></div>
+</div>
+</header>
+<div class="content">
+
+
+
+<div class="note bad"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg><span><b>Discrepancy found.</b> The daily rate on the invoice (€450) is higher than the agreed rate on PO-2026-0412 (€400). The invoice is €900 over the records and is kept out of payment until it is resolved.</span></div>
+
+<div class="cols grow" style="align-items: stretch">
+<section class="card" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div class="ch" style="margin: 0"><h2>Invoice Details</h2><span class="b ai"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg> Extracted · 98% confidence</span></div>
+<div class="kvl" style="grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; padding-top: 6px">
+<div><div class="k">Supplier</div><div class="v">Brightpath Consulting Ltd</div></div>
+<div><div class="k">Consultant</div><div class="v">Elena Papadaki</div></div>
+<div><div class="k">Invoice Date</div><div class="v">24 Nov 2026</div></div>
+<div><div class="k">Received</div><div class="v">25 Nov 2026 · Maria K.</div></div>
+<div><div class="k">Billing Period</div><div class="v">October 2026</div></div>
+<div><div class="k">PO</div><div class="v">PO-2026-0412</div></div>
+<div><div class="k">Contract</div><div class="v"><a href="ContractDetail.dc.html">SC-2026-014</a></div></div>
+<div><div class="k">VAT</div><div class="v">Reverse charge (IE)</div></div>
+<div><div class="k">Amount</div><div class="v">€8,100.00</div></div>
+</div>
+</section>
+
+<section class="card" style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div>
+<div class="ch" style="margin: 0 0 14px"><h2 style="font-size: 16px">Match To Records</h2><span class="b ai"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg> Extracted · 98% confidence</span></div>
+<div class="kvl" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))">
+<div class="row" style="gap: 10px; flex-wrap: nowrap; align-items: flex-start"><span class="b ok"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div class="mut sm">Supplier</div><div class="b6 sm">Brightpath (VAT match)</div></div></div>
+<div class="row" style="gap: 10px; flex-wrap: nowrap; align-items: flex-start"><span class="b ok"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div class="mut sm">Contract</div><div class="b6 sm">SC-2026-014</div></div></div>
+<div class="row" style="gap: 10px; flex-wrap: nowrap; align-items: flex-start"><span class="b ok"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div class="mut sm">PO On Invoice</div><div class="b6 sm">PO-2026-0412</div></div></div>
+<div class="row" style="gap: 10px; flex-wrap: nowrap; align-items: flex-start"><span class="b ok"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div class="mut sm">Billing Period</div><div class="b6 sm">October 2026</div></div></div>
+</div>
+</div>
+<div>
+<h2 style="font-size: 16px; margin-bottom: 6px">Verify Days And Rate</h2>
+<div class="tw"><table class="t">
+<thead><tr><th>Field</th><th class="n">Invoice</th><th class="n">Records</th><th>Source</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td class="b6">Working Days</td><td class="n">18.0</td><td class="n">18.0</td><td class="sm mut">Validated timesheet · 4 Nov</td><td><span class="b ok">Match</span></td></tr>
+<tr><td class="b6">Daily Rate</td><td class="n" style="color: #A3241A; font-weight: 700">€450.00</td><td class="n">€400.00</td><td class="sm mut">PO-2026-0412</td><td><span class="b bad">+€50.00</span></td></tr>
+<tr><td class="b6">Net Amount</td><td class="n" style="color: #A3241A; font-weight: 700">€8,100.00</td><td class="n">€7,200.00</td><td class="sm mut">18 × €400</td><td><span class="b bad">+€900.00</span></td></tr>
+<tr><td class="b6">VAT Treatment</td><td class="n">Reverse charge</td><td class="n">Reverse charge</td><td class="sm mut">Foreign vendor</td><td><span class="b ok">Match</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+</div>
+
+</div>
+</main>
+</div>
+
+<sc-if value="{{ uploadOpen }}" hint-placeholder-val="{{ false }}">
+<div class="overlay">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="upt">
+<div class="row" style="justify-content: space-between"><h2 id="upt" style="font-size: 18px">{{ upTitle }}</h2><button class="btn gh sm" aria-label="Close" onClick="{{ closeUpload }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<p class="mut">{{ upDesc }}</p>
+<sc-if value="{{ typeLocked }}" hint-placeholder-val="{{ false }}"><div class="fl"><label for="updtl">Document Type</label><div id="updtl" class="in" aria-readonly="true" style="display: flex; align-items: center; gap: 8px; background: #F4F6FA; color: #141A2E; cursor: default"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A93A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{{ lockLabel }}<span class="mut sm" style="margin-left: auto">Only This Type Can Be Uploaded Here</span></div></div></sc-if><sc-if value="{{ typeFree }}" hint-placeholder-val="{{ true }}"><div class="fl"><label for="updt">Document Type <span style="color: #CC0066">*</span></label><select id="updt" class="in" required="" aria-required="true" value="{{ upType }}" onChange="{{ setUpType }}"><option value="" disabled="">Select document type</option><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></sc-if>
+<div class="drop"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CC0066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg><strong style="color: #141A2E">Drop Files Here Or Browse</strong><span class="sm">PDF, DOCX, XLSX, EML or scanned images · up to 25 MB · several files at once</span></div>
+<div class="fl"><label for="uprec">Match To Record <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
+<div class="row" style="justify-content: space-between"><span class="mut sm"><span style="color: #CC0066">*</span> Required</span><div class="row"><button class="btn" onClick="{{ closeUpload }}">Cancel</button><button class="btn p" disabled="{{ cannotProcess }}" style="opacity: {{ procOpacity }}" onClick="{{ processUpload }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg>Process Document</button></div></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DDBA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{ toastMsg }}</span><button class="btn gh sm" style="color: #fff" aria-label="Dismiss" onClick="{{ closeToast }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+</sc-if>
+
+<sc-if value="{{ rmOpen }}" hint-placeholder-val="{{ false }}">
+<div class="overlay">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="rmt">
+<div class="row" style="justify-content: space-between"><h2 id="rmt" style="font-size: 18px">Send A Reminder</h2><button class="btn gh sm" aria-label="Close" onClick="{{ closeRm }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="row" style="gap: 10px; flex-wrap: nowrap; align-items: flex-start; background: #FFF7E6; border: 1px solid #F6DFA8; color: #7A4B00; border-radius: 12px; padding: 12px 14px; font-size: 13px"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg><span>ConTrack Does Not Send Emails. Please Contact <strong>{{ rmTo }}</strong> Directly And Send Them The Message Below.</span></div>
+<div class="row" style="gap: 12px; flex-wrap: nowrap"><span class="av" style="width: 40px; height: 40px; border-radius: 999px; background: #172036; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex: none">{{ rmIni }}</span><div><div style="font-weight: 700">{{ rmTo }}</div><div class="mut sm">{{ rmSub }}</div></div></div>
+<div class="fl"><div class="row" style="justify-content: space-between"><label>Message To Send</label><button class="btn sm soft" onClick="{{ copyRm }}"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Copy Message</button></div>
+<div class="sm" style="color: #33405C"><strong>Subject:</strong> {{ rmSubj }}</div>
+<div class="rmbody">{{ rmBody }}</div></div>
+<div class="row" style="justify-content: flex-end"><button class="btn" onClick="{{ closeRm }}">Close</button><button class="btn p" onClick="{{ markRm }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Mark As Reminded</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+<div class="botp" role="dialog" aria-label="ConTrack Assistant">
+<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="botm">
+<sc-for list="{{ chatList }}" as="m" hint-placeholder-count="2"><div class="msg" style="align-self: {{ m.al }}; background: {{ m.bg }}; color: {{ m.fg }}; border: {{ m.bd }}">{{ m.t }}</div></sc-for>
+<sc-if value="{{ chatFresh }}" hint-placeholder-val="{{ true }}"><div class="botsug"><sc-for list="{{ chatSug }}" as="q" hint-placeholder-count="3"><button onClick="{{ q.go }}">{{ q.t }}</button></sc-for></div></sc-if>
+</div>
+<div class="botin"><input class="in" style="flex: 1" placeholder="Type your question…" aria-label="Message the assistant" value="{{ chatQ }}" onChange="{{ setChatQ }}" onKeyDown="{{ chatKey }}"><button class="btn p" aria-label="Send" onClick="{{ sendChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"></path><path d="M22 2 11 13"></path></svg></button></div>
+</div>
+</sc-if>
+<button class="botfab" aria-label="Open ConTrack Assistant" onClick="{{ toggleChat }}"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></button>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const set = (o) => this.setState(o);
+    const toast = (m) => { set({ toast: m }); clearTimeout(this._tt); this._tt = setTimeout(() => this.setState({ toast: null }), 3500); };
+    const LOCKS = {
+      ts: { label: 'Timesheet', title: 'Upload Timesheets', desc: 'Add monthly timesheet files. The hub extracts the working days, matches them to the consultant and contract and flags anything that needs your review.', done: 'Timesheet processed · days extracted and matched for your review' },
+      inv: { label: 'Supplier Invoice', title: 'Upload Invoices', desc: 'Add supplier invoice files. The hub extracts the invoice details, matches them to the contract and validated timesheets and flags any discrepancy.', done: 'Invoice processed · details extracted and matched for your review' }
+    };
+    const ALLT = [{v:'sc',l:'Specific Contract (client)'},{v:'supc',l:'Supplier contract'},{v:'vf',l:'New Foreign Vendor Form'},{v:'rt',l:'Recruitment Team email / CV'},{v:'sp',l:'Sales & Presales PO file'},{v:'po',l:'Purchase Order'},{v:'ts',l:'Timesheet'},{v:'inv',l:'Supplier Invoice'}];
+    const PICK = { tsinv: { types: ['ts', 'inv'], title: 'Add Document', desc: 'Add a timesheet or supplier invoice for this contract. The hub extracts the key fields, links them to the right record and flags anything that needs your review.' } };
+    const PK = PICK[''] || null;
+    const typeOpts = PK ? ALLT.filter((t) => PK.types.includes(t.v)) : ALLT;
+    const LK = LOCKS[''] || null;
+    const upT = LK ? '' : (s.upType || '');
+    const RM_ME = 'Alex Morgan\nT&M Operations';
+    const rmMsg = (o) => {
+      const free = !o.org || o.org === 'Freelancer';
+      const hi = free ? 'Hi ' + o.con.split(' ')[0] + ',' : 'Hello ' + o.org + ' team,';
+      const ref = o.sc + (o.po ? ' · ' + o.po : '');
+      if (o.kind === 'Invoice') {
+        const what = free ? 'your invoice' : 'the invoice for ' + o.con;
+        const days = (o.days && o.days !== '—') ? ' The validated timesheet shows ' + o.days + ' days at ' + o.rate + ' per day.' : ' Please note that we also still need the timesheet for this month.';
+        return { subj: o.period + ' Invoice · ' + o.con + ' · ' + o.sc, body: hi + '\n\nWe have not yet received ' + what + ' for ' + o.period + ' (' + ref + ').' + days + '\n\nCould you please send it at your earliest convenience so we can verify it and prepare the payment?\n\nKind regards,\n' + RM_ME };
+      }
+      const what = free ? 'your timesheet' : 'the timesheet of ' + o.con;
+      return { subj: o.period + ' Timesheet · ' + o.con + ' · ' + o.sc, body: hi + '\n\nWe have not yet received ' + what + ' for ' + o.period + ' (' + ref + ')' + (o.due ? ', which was due on ' + o.due : '') + '.\n\nCould you please send it as soon as possible so we can validate it?\n\nKind regards,\n' + RM_ME };
+    };
+    const remindPop = (o) => () => set({ rmd: o });
+    const RMD = s.rmd || null;
+    const RMM = RMD ? rmMsg(RMD) : { subj: '', body: '' };
+    const rmFree = RMD ? (!RMD.org || RMD.org === 'Freelancer') : false;
+    const rmTo = RMD ? (rmFree ? RMD.con : RMD.org) : '';
+    const BOT_HI = { who: 'bot', t: 'Hi Alex! I can help you find information about contracts, timesheets and invoices. What would you like to know?' };
+    const botAnswer = (q) => {
+      const l = q.toLowerCase();
+      if (/timesheet|overdue|late/.test(l)) return '5 timesheets are overdue for October 2026. The oldest is Marco Rossi (Freelancer · SC-2026-014), 25 days late. Open Timesheets and filter by Overdue to see them all and send reminders.';
+      if (/consum|days left|alert|contract/.test(l)) return '3 contracts have 20% or less of their agreed days left:\n• SC-2026-002 Security Operations · 9% left\n• SC-2026-011 Service Desk Modernisation · 14% left\n• SC-2026-009 Cloud Migration Support · 20% left';
+      if (/invoice|discrep|payment/.test(l)) return '2 October invoices have discrepancies:\n• INV-BP-2026-118 · Brightpath Consulting · rate €450 vs agreed €400 (+€900)\n• INV-KV-1093 · Kovacs IT · 20 days invoiced vs 19 validated (+€410)';
+      return 'This is a demo assistant in the mockup. Try asking about overdue timesheets, consumption alerts or invoice discrepancies.';
+    };
+    const chatMsgs = s.chatMsgs || [BOT_HI];
+    const askBot = (q) => { const t = String(q || '').trim(); if (!t) return; set({ chatMsgs: chatMsgs.concat([{ who: 'me', t }, { who: 'bot', t: botAnswer(t) }]), chatQ: '' }); };
+    const base = {
+      uploadOpen: !!s.uploadOpen,
+      openUpload: () => set({ uploadOpen: true }),
+      closeUpload: () => set({ uploadOpen: false, upType: '', upRec: '' }),
+      upType: upT, upRec: s.upRec || '', typeLocked: !!LK, typeFree: !LK, typeOpts, lockLabel: LK ? LK.label : '',
+      upTitle: LK ? LK.title : PK ? PK.title : 'Upload Document', upDesc: LK ? LK.desc : PK ? PK.desc : 'Add a Specific Contract, vendor form, supplier contract, PO, timesheet or invoice. The hub extracts the key fields, links them to the right record and flags anything that needs your review.',
+      setUpType: (e) => set({ upType: e.target.value }), setUpRec: (e) => set({ upRec: e.target.value }),
+      cannotProcess: !(upT && s.upRec), procOpacity: (upT && s.upRec) ? 1 : 0.45,
+      processUpload: () => { if (!(upT && s.upRec)) return; set({ uploadOpen: false, upType: '', upRec: '' }); toast(LK ? LK.done : 'Document processed · fields extracted and linked for your review'); },
+      rmOpen: !!RMD, rmTo, rmIni: rmTo.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+      rmSub: RMD ? (rmFree ? 'Freelancer · ' + RMD.sc : 'Supplier Contact · Consultant: ' + RMD.con) : '',
+      rmSubj: RMM.subj, rmBody: RMM.body,
+      closeRm: () => set({ rmd: null }),
+      copyRm: () => { try { navigator.clipboard.writeText('Subject: ' + RMM.subj + '\n\n' + RMM.body); } catch (e) {} toast('Message copied · paste it into your email or Teams'); },
+      markRm: () => { set(Object.assign({ rmd: null }, (RMD && RMD.mark) || {})); toast('Marked as reminded · ' + rmTo); },
+      chatOpen: !!s.chatOpen, toggleChat: () => set({ chatOpen: !s.chatOpen }),
+      chatList: chatMsgs.map((m) => m.who === 'me' ? { t: m.t, al: 'flex-end', bg: '#172036', fg: '#fff', bd: '0' } : { t: m.t, al: 'flex-start', bg: '#fff', fg: '#141A2E', bd: '1px solid #E3E7EF' }),
+      chatFresh: chatMsgs.length === 1,
+      chatSug: ['Which Timesheets Are Overdue?', 'Which Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
+      chatQ: s.chatQ || '', setChatQ: (e) => set({ chatQ: e.target.value }),
+      chatKey: (e) => { if (e.key === 'Enter') askBot(e.target.value); },
+      sendChat: () => askBot(s.chatQ),
+      hasToast: !!s.toast,
+      toastMsg: s.toast || '',
+      closeToast: () => set({ toast: null })
+    };
+const v = {};
+
+    return Object.assign(base, v);
+  }
+  componentWillUnmount() { clearTimeout(this._tt); }
+}
+</script>
+</body>
+</html>

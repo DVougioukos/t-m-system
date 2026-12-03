@@ -1,0 +1,219 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 2,
+      "y": -1418,
+      "w": 1440,
+      "h": 900,
+      "title": "Overview",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Contracts.dc.html",
+      "x": 2,
+      "y": 16,
+      "w": 1440,
+      "h": 900,
+      "title": "Contracts",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ContractDetail.dc.html",
+      "x": 1522,
+      "y": 16,
+      "w": 1440,
+      "h": 900,
+      "title": "SC-2026-014 contract workspace",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "NewContract.dc.html",
+      "x": 3042,
+      "y": 16,
+      "w": 1440,
+      "h": 900,
+      "title": "New client contract",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AddResource.dc.html",
+      "x": 4562,
+      "y": 16,
+      "w": 1440,
+      "h": 900,
+      "title": "Add resource (existing / new)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Suppliers.dc.html",
+      "x": 2,
+      "y": 1575,
+      "w": 1440,
+      "h": 900,
+      "title": "Suppliers",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "AddSupplier.dc.html",
+      "x": 1520,
+      "y": 1575,
+      "w": 1440,
+      "h": 900,
+      "title": "Add supplier",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Timesheets.dc.html",
+      "x": 0,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Timesheets",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "TimesheetReview.dc.html",
+      "x": 1520,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Timesheet review (exception)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "TimesheetView.dc.html",
+      "x": 3040,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "Timesheet (validated)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Invoices.dc.html",
+      "x": 1,
+      "y": 4515,
+      "w": 1440,
+      "h": 900,
+      "title": "Invoices",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "InvoiceVerify.dc.html",
+      "x": 1521,
+      "y": 4515,
+      "w": 1440,
+      "h": 900,
+      "title": "Invoice (discrepancy)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "InvoiceWaiting.dc.html",
+      "x": 3041,
+      "y": 4515,
+      "w": 1440,
+      "h": 900,
+      "title": "Invoice (waiting for timesheet)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "InvoiceVerified.dc.html",
+      "x": 4561,
+      "y": 4515,
+      "w": 1440,
+      "h": 900,
+      "title": "Invoice (verified)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "History.dc.html",
+      "x": 0,
+      "y": 6068,
+      "w": 1440,
+      "h": 900,
+      "title": "Historical data",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "overview",
+      "x": 2,
+      "y": -1718,
+      "w": 240,
+      "maxW": 1440,
+      "text": "Overview",
+      "kind": "title1"
+    },
+    {
+      "id": "contracts",
+      "x": 2,
+      "y": -284,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Contracts, resources & suppliers/consultants",
+      "kind": "title1"
+    },
+    {
+      "id": "timesheets",
+      "x": 1,
+      "y": 2811,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Timesheets",
+      "kind": "title1"
+    },
+    {
+      "id": "invoices",
+      "x": 2,
+      "y": 4215,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Invoices",
+      "kind": "title1"
+    },
+    {
+      "id": "note-tfx8ff",
+      "x": 0,
+      "y": 5702,
+      "w": 240,
+      "maxW": 4480,
+      "text": "Evidence",
+      "kind": "title1"
+    },
+    {
+      "id": "note-k867vw",
+      "x": 0,
+      "y": 1149,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Suppliers/Consultants",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    }
+  ]
+}
