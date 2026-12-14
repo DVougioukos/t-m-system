@@ -240,21 +240,25 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 </div>
 <div class="row">
 <label class="srch" style="width: 260px; flex: none; background: #fff"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search invoices</span><input type="search" placeholder="Search Invoice, Supplier Or PO" value="{{ q }}" onChange="{{ setQ }}"></label>
-<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Contract ID</span><select class="in" style="width: 200px" value="{{ supSel }}" onChange="{{ pickSup }}"><option value="">All Contracts</option><sc-for list="{{ supOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 </div>
+</div>
+<div class="row" style="gap: 12px 24px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EEF0F5">
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Framework Contract</span><select class="in" style="width: 260px" value="{{ fcSel }}" onChange="{{ pickFc }}"><option value="">All Framework Contracts</option><sc-for list="{{ fcOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Client</span><select class="in" style="width: 220px" value="{{ clSel }}" onChange="{{ pickCl }}"><option value="">All Clients</option><sc-for list="{{ clOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Contract ID</span><select class="in" style="width: 200px" value="{{ supSel }}" onChange="{{ pickSup }}"><option value="">All Contracts</option><sc-for list="{{ supOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 </div>
 </div>
 
 <section class="card grow" style="padding: 8px">
 <div class="tw"><table class="t">
-<thead><tr><th>Invoice</th><th>Supplier · consultant</th><th>Contract</th><th>PO</th><th class="n">Days invoiced</th><th class="n">Timesheet days</th><th class="n">Rate invoiced</th><th class="n">Agreed rate</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead>
+<thead><tr><th>Invoice</th><th>Supplier · consultant</th><th>Contract</th><th>PO on invoice · valid PO</th><th class="n">Days invoiced</th><th class="n">Timesheet days</th><th class="n">Rate invoiced</th><th class="n">Agreed rate</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead>
 <tbody>
 <sc-for list="{{ pageRows }}" as="i" hint-placeholder-count="10">
 <tr>
 <td><sc-if value="{{ i.received }}" hint-placeholder-val="{{ true }}"><a class="rl" href="{{ i.href }}">{{ i.no }}</a></sc-if><sc-if value="{{ i.expected }}" hint-placeholder-val="{{ false }}"><span class="mut b6">Not yet received</span></sc-if><div class="mut sm">{{ i.recTxt }}</div></td>
 <td><div class="b6">{{ i.sup }}</div><div class="mut sm">{{ i.con }}</div></td>
 <td class="sm"><a class="rl" href="ContractDetail.dc.html" style="font-weight: 600">{{ i.sc }}</a></td>
-<td class="sm">{{ i.po }}</td>
+<td class="sm"><div style="color: {{ i.pC }}; font-weight: {{ i.pW }}">{{ i.poiTxt }}</div><div class="mut sm">Valid: {{ i.po }}</div></td>
 <td class="n"><span style="color: {{ i.dC }}; font-weight: {{ i.dW }}">{{ i.di }}</span></td><td class="n">{{ i.dt }}</td>
 <td class="n"><span style="color: {{ i.rC }}; font-weight: {{ i.rW }}">{{ i.ri }}</span></td><td class="n">{{ i.ra }}</td>
 <td class="n b6">{{ i.amt }}</td>
@@ -395,7 +399,7 @@ const red = '#A3241A';
 const done = s.done || {};
 const I0 = [
  { no:'INV-BP-2026-118', rec:'25 Nov', sup:'Brightpath Consulting', con:'Elena Papadaki', po:'PO-2026-0412', di:18, dt:18, ri:'€450', ra:'€400', amt:'€8,100', k:'disc', detail:'Rate +€50/day · +€900', act:'Review', badR:true },
- { no:'INV-KV-1093', rec:'20 Nov', sup:'Kovacs IT', con:'Lukas Weber', po:'PO-2026-0413', di:20, dt:19, ri:'€410', ra:'€410', amt:'€8,200', k:'disc', detail:'Days +1 · +€410', act:'Review', badD:true },
+ { no:'INV-KV-1093', rec:'20 Nov', sup:'Kovacs IT', con:'Lukas Weber', po:'PO-2026-0413', poi:'PO-2026-0424', di:20, dt:19, ri:'€410', ra:'€410', amt:'€8,200', k:'disc', detail:'Days +1 · PO mismatch · +€410', act:'Review', badD:true },
  { no:'INV-IT-0456', rec:'12 Nov', sup:'Iberia Tech Partners', con:'Javier Ortega', po:'PO-2026-0390', di:17.5, dt:'17.5', ri:'€420', ra:'€420', amt:'€7,350', k:'wait', detail:'Timesheet has an exception', act:'Open' },
  { no:'INV-KV-1094', rec:'30 Nov', sup:'Kovacs IT', con:'Péter Szabó', po:'PO-2026-0421', di:19, dt:19, ri:'€405', ra:'€405', amt:'€7,695', k:'ok', detail:'', act:'View' },
  { no:'INV-ND-2026-77', rec:'08 Nov', sup:'Nordlys Data', con:'Sofia Lind', po:'PO-2026-0398', di:20, dt:20, ri:'€395', ra:'€395', amt:'€7,900', k:'ok', detail:'', act:'View' },
@@ -413,10 +417,10 @@ const mKey = s.m || 'oct';
 const mi = MONTHS.indexOf(mKey);
 const mShort = { aug:'Aug', sep:'Sep', nov:'Nov' };
 const I1 = mKey === 'oct' ? I0 : I0.map((i, n) => {
-  if (mKey === 'nov') return Object.assign({}, i, { no: undefined, k:'nr', detail:'Due after November timesheets (3 Dec)', dt:'—', amt:'—', badR:false, badD:false });
+  if (mKey === 'nov') return Object.assign({}, i, { no: undefined, k:'nr', detail:'Due after November timesheets (3 Dec)', dt:'—', amt:'—', badR:false, badD:false, poi: undefined });
   const rate = i.ra; const days = typeof i.dt === 'number' ? i.dt : 20;
   return Object.assign({}, i, { no: i.no ? i.no.replace(/\d+$/, (x) => String(Math.max(1, +x - (mKey === 'sep' ? 9 : 18)))) : 'INV-' + (i.con.split(' ')[1] || 'X').slice(0, 3).toUpperCase() + '-' + mShort[mKey].toUpperCase(),
-    rec: (mKey === 'sep' ? '0' : '0') + (3 + (n % 6)) + (mKey === 'sep' ? ' Oct' : ' Sep'), k:'ok', detail:'', act:'View', di: days, dt: days, ri: rate, badR:false, badD:false });
+    rec: (mKey === 'sep' ? '0' : '0') + (3 + (n % 6)) + (mKey === 'sep' ? ' Oct' : ' Sep'), k:'ok', detail:'', act:'View', di: days, dt: days, ri: rate, badR:false, badD:false, poi: undefined });
 });
 const SCM = { 'Elena Papadaki':'SC-2026-014', 'Lukas Weber':'SC-2026-014', 'Marco Rossi':'SC-2026-014', 'Javier Ortega':'SC-2026-002', 'Kadri Tamm':'SC-2026-002', 'Péter Szabó':'SC-2026-017', 'Niamh Byrne':'SC-2026-017', 'Sofia Lind':'SC-2026-009', 'Tomasz Nowak':'SC-2026-011', 'Felix Hofer':'SC-2026-016', 'Astrid Lund':'SC-2026-018', 'Clara Vidal':'SC-2026-020' };
 const HREF = { ok:'InvoiceVerified.dc.html', disc:'InvoiceVerify.dc.html', wait:'InvoiceWaiting.dc.html', nr:'' };
@@ -425,15 +429,24 @@ const all = I1.map((i) => {
   const received = i.k !== 'nr';
   return Object.assign({}, i, { sc: SCM[i.con] || '—', href: HREF[i.k], received, expected: !received, res: ST[i.k][0], tone: ST[i.k][1],
     recTxt: received ? 'Received ' + i.rec : 'Expected for ' + MN[mKey].split(' ')[0], detail: received ? i.detail : '', di: received ? i.di : '—', ri: received ? i.ri : '—',
+    poiTxt: received ? (i.poi || i.po) : '—', pC: (received && i.poi && i.poi !== i.po) ? red : '#141A2E', pW: (received && i.poi && i.poi !== i.po) ? 700 : 400,
     dC: i.badD ? red : '#141A2E', dW: i.badD ? 700 : 400, rC: i.badR ? red : '#141A2E', rW: i.badR ? 700 : 400,
     act: received ? i.act : (done[i.id] ? 'Reminded' : 'Remind'),
     remind: remindPop({ kind: 'Invoice', org: i.sup, con: i.con, sc: SCM[i.con] || '—', po: i.po, period: MN[mKey], days: i.dt, rate: i.ra, mark: { done: Object.assign({}, done, { [i.id]: true }) } }) });
 });
 const f = s.f || 'all';
 const q = (s.q || '').toLowerCase();
+const SCX = { 'SC-2026-014':'Northwind Agency', 'SC-2026-019':'Northwind Agency', 'SC-2026-009':'Helios Authority', 'SC-2026-002':'Helios Authority', 'SC-2026-016':'Helios Authority', 'SC-2026-011':'Meridian Bank', 'SC-2026-003':'Meridian Bank', 'SC-2026-018':'Meridian Bank', 'SC-2026-017':'Aegean Digital Office', 'SC-2026-020':'Aegean Digital Office', 'SC-2026-012':'Orion Public Agency' };
+const FWC = { 'Northwind Agency':['FC-2025-004','IT Services Framework'], 'Helios Authority':['FC-2024-011','Cloud & Security Framework'], 'Meridian Bank':['FC-2025-002','Digital Transformation Framework'], 'Aegean Digital Office':['FC-2025-007','Data & Analytics Framework'], 'Orion Public Agency':['FC-2024-015','Consulting Services Framework'] };
+const clOf = (i) => SCX[i.sc] || '';
+const fcOf = (i) => (FWC[clOf(i)] || [''])[0];
+const fcSel = s.fc || '';
+const clSel = s.cl || '';
+const clOpts = Array.from(new Set(all.map(clOf).filter(Boolean))).sort();
+const fcOpts = Array.from(new Set(all.map(fcOf).filter(Boolean))).sort().map((v) => ({ v, l: v + ' · ' + FWC[Object.keys(FWC).find((k) => FWC[k][0] === v)][1] }));
 const supSel = s.sup || '';
 const supOpts = Array.from(new Set(all.map((i) => i.sc).filter((x) => x !== '—'))).sort();
-const pool = all.filter((i) => (!q || [i.no || '', i.con, i.sup, i.po, SCM[i.con] || ''].join(' ').toLowerCase().includes(q)) && (!supSel || i.sc === supSel));
+const pool = all.filter((i) => (!q || [i.no || '', i.con, i.sup, i.po, SCM[i.con] || ''].join(' ').toLowerCase().includes(q)) && (!supSel || i.sc === supSel) && (!clSel || clOf(i) === clSel) && (!fcSel || fcOf(i) === fcSel));
 const filters = [['all','All'],['ok','Verified'],['disc','Discrepancy'],['wait','Waiting For Timesheet'],['nr','Not Received']].map(([k, label]) => ({ label, count: k === 'all' ? pool.length : pool.filter((i) => i.k === k).length, cls: f === k ? 'on' : '', pick: () => set({ f: k, pg: 1 }) }));
 const rows = f === 'all' ? pool : pool.filter((i) => i.k === f);
 const eur = (n) => '€' + n.toLocaleString('en-US');
@@ -454,7 +467,7 @@ const pageRows = rows.slice((pg - 1) * PER, pg * PER);
 const pageBtns = Array.from({ length: pages }, (_, n) => ({ n: n + 1, cls: n + 1 === pg ? 'dk' : '', go: () => set({ pg: n + 1 }) }));
 const v = { pageRows, pageBtns, paged: pages > 1, from: rows.length ? (pg - 1) * PER + 1 : 0, to: Math.min(pg * PER, rows.length),
   prevPg: () => set({ pg: Math.max(1, pg - 1) }), nextPg: () => set({ pg: Math.min(pages, pg + 1) }), kp, mKey, mName: MN[mKey], prevM: () => set({ m: MONTHS[Math.max(0, mi - 1)], f: 'all', sup: '', pg: 1 }), nextM: () => set({ m: MONTHS[Math.min(3, mi + 1)], f: 'all', sup: '', pg: 1 }), pickM: (e) => set({ m: e.target.value, f: 'all', sup: '', pg: 1 }),
-  rows, filters, shown: rows.length, total: all.length, q: s.q || '', setQ: (e) => set({ q: e.target.value, pg: 1 }), supSel, supOpts, pickSup: (e) => set({ sup: e.target.value, pg: 1 }) };
+  rows, filters, shown: rows.length, total: all.length, q: s.q || '', setQ: (e) => set({ q: e.target.value, pg: 1 }), supSel, supOpts, pickSup: (e) => set({ sup: e.target.value, pg: 1 }), fcSel, fcOpts, pickFc: (e) => set({ fc: e.target.value, pg: 1 }), clSel, clOpts, pickCl: (e) => set({ cl: e.target.value, pg: 1 }) };
 
     return Object.assign(base, v);
   }

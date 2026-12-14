@@ -235,68 +235,12 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <thead><tr><th>Supplier</th><th>Type</th><th>Country</th><th>VAT ID</th><th class="n">Consultants</th><th class="n">Contracts</th><th class="n">Invoice Mismatches</th></tr></thead>
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-<tr class="{{ r.sel }}" onClick="{{ r.pick }}" style="cursor: pointer">
-<td><button class="btn gh sm" style="padding: 0; height: auto; font-weight: 650" onClick="{{ r.pick }}">{{ r.name }}</button></td>
+<tr>
+<td><a class="rl" href="{{ r.href }}">{{ r.name }}</a></td>
 <td><span class="b {{ r.tt }}">{{ r.type }}</span></td><td>{{ r.country }}</td><td class="sm num">{{ r.vat }}</td><td class="n">{{ r.nP }}</td><td class="n">{{ r.nC }}</td><td class="n">{{ r.disc }}</td></tr>
 </sc-for>
 </tbody></table></div>
 </section>
-
-<section class="card" style="padding: 16px 20px">
-<div class="row" style="gap: 20px 52px; align-items: center">
-<div class="row" style="gap: 12px; flex: 1 1 260px; min-width: 0"><span class="av" style="width: 44px; height: 44px; background: #172036; font-size: 14px">{{ cur.ini }}</span><div style="min-width: 0"><div class="b6" style="font-size: 17px">{{ cur.name }}</div><div class="row" style="gap: 6px; margin-top: 4px"><span class="b {{ cur.tt }}">{{ cur.type }}</span><span class="b ai"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg> Extracted · 97% confidence</span></div></div></div>
-<div><div class="mut sm">Country</div><div class="b6">{{ cur.country }}</div></div>
-<div><div class="mut sm">VAT ID</div><div class="b6 num">{{ cur.vat }}</div></div>
-<div><div class="mut sm">Contact</div><div class="b6">{{ cur.contact }}</div></div>
-<div><div class="mut sm">Payment terms</div><div class="b6">30 days</div></div>
-<div><div class="mut sm">Invoices (2026)</div><div class="b6">{{ cur.inv }}</div></div>
-<div><div class="mut sm">Invoice Mismatches</div><div class="b6">{{ cur.disc }}</div></div>
-</div>
-</section>
-
-<div class="cols" style="align-items: stretch">
-<section class="card" style="flex: 1 1 460px; min-width: 0; height: 480px; display: flex; flex-direction: column">
-<div class="ch"><h2>Contracts · {{ cur.name }}</h2><span class="b neu">{{ cur.nC }}</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px; padding-top: 16px">
-<sc-for list="{{ cur.contracts }}" as="c" hint-placeholder-count="3">
-<a href="ContractDetail.dc.html" style="text-decoration: none; color: #141A2E; border: 1px solid #E3E6EE; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
-<div class="row" style="justify-content: space-between; flex-wrap: nowrap"><div style="min-width: 0"><div class="b6">{{ c.sc }} · {{ c.name }}</div><div class="mut sm">{{ c.client }} · {{ c.n }} consultant(s) from this supplier</div></div><span style="color: #7A8194"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></div>
-<div class="row" style="gap: 10px; flex-wrap: nowrap"><div class="bar" style="flex: 1"><span style="width: {{ c.pct }}%; background: {{ c.barColor }}"></span></div><span class="sm mut num">{{ c.pctLeft }}% left</span><span class="b {{ c.tone }}">{{ c.status }}</span></div>
-<sc-if value="{{ c.hasDisc }}" hint-placeholder-val="{{ false }}"><div class="note bad" style="padding: 8px 10px"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg><span>{{ c.discLabel }} from this supplier</span></div></sc-if>
-</a>
-</sc-for>
-</div>
-</section>
-
-<section class="card" style="flex: 1 1 460px; min-width: 0; height: 480px; display: flex; flex-direction: column">
-<div class="ch"><h2>Consultants · {{ cur.name }}</h2><span class="b neu">{{ cur.nP }}</span></div>
-<div class="list cons" style="flex: 1; min-height: 0; overflow-y: auto; padding-right: 6px">
-<sc-for list="{{ cur.people }}" as="p" hint-placeholder-count="3">
-<div class="li" style="align-items: flex-start; padding: 16px 0">
-<span class="av l">{{ p.ini }}</span>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<div class="row" style="justify-content: space-between"><span class="b6">{{ p.n }}</span><span class="mut sm">{{ p.nA }} contract(s)</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px">
-<sc-for list="{{ p.as }}" as="a" hint-placeholder-count="1">
-<div style="border: 1px solid #E3E6EE; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: #FAFBFD">
-<div class="row" style="justify-content: space-between; gap: 10px">
-<div style="min-width: 0"><div class="b6 sm">{{ a.sc }} · {{ a.name }}</div><div class="mut sm">{{ a.client }}</div></div>
-<span class="b {{ a.tone }}">{{ a.st }}</span>
-</div>
-<div class="row" style="justify-content: space-between; gap: 10px">
-<div class="row" style="gap: 18px"><div><div class="mut sm">PO</div><div class="sm b6">{{ a.po }}</div></div><div><div class="mut sm">Rate</div><div class="sm b6">{{ a.rate }}</div></div><div><div class="mut sm">Agreed days</div><div class="sm b6">{{ a.days }}</div></div></div>
-<a class="btn sm soft" href="ContractDetail.dc.html">Open Contract<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a>
-</div>
-<sc-if value="{{ a.hasDisc }}" hint-placeholder-val="{{ false }}"><a href="InvoiceVerify.dc.html" class="note bad" style="padding: 8px 10px; text-decoration: none; align-items: center"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><path d="M12 9v4M12 17h.01"></path></svg><span style="flex: 1"><b>{{ a.discInv }}</b> · {{ a.discTxt }}</span><span class="b6">Review<svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></a></sc-if>
-</div>
-</sc-for>
-</div>
-</div>
-</div>
-</sc-for>
-</div>
-</section>
-</div>
 
 </div>
 </main>
@@ -430,6 +374,8 @@ const CONTRACTS = [
  { sc:'SC-2026-016', name:'DevOps Enablement', client:'Helios Authority', start:'01 Jul 2026', end:'30 Jun 2027', res:2, agreed:440, used:150, rate:500, endIn:212 },
  { sc:'SC-2026-018', name:'Data Governance', client:'Meridian Bank', start:'01 Aug 2026', end:'31 Jul 2027', res:3, agreed:660, used:160, rate:480, endIn:243 }
 ].map((c) => {
+  const FW = { 'Northwind Agency':['FC-2025-004','IT Services Framework'], 'Helios Authority':['FC-2024-011','Cloud & Security Framework'], 'Meridian Bank':['FC-2025-002','Digital Transformation Framework'], 'Aegean Digital Office':['FC-2025-007','Data & Analytics Framework'], 'Orion Public Agency':['FC-2024-015','Consulting Services Framework'] };
+  c = Object.assign({}, c, { fc: FW[c.client][0], fcName: FW[c.client][1] });
   const rem = c.agreed - c.used;
   const pct = Math.round((c.used / c.agreed) * 100);
   const left = rem / c.agreed; const pctLeft = Math.round(left * 100);
@@ -437,7 +383,7 @@ const CONTRACTS = [
   if (left <= 0.20) { status = 'Alert · ' + pctLeft + '% left'; tone = 'bad'; key = 'alert'; }
   else if (c.endIn <= 45) { status = 'Ends in ' + c.endIn + ' days'; tone = 'warn'; key = 'ending'; }
   return Object.assign({}, c, { rem, pct, status, tone, key,
-    rateTxt: '€' + c.rate, pctLeft, barColor: (left <= 0.10 ? '#F43F5E' : (left <= 0.20 ? '#F59E0B' : (left <= 0.30 ? '#6366F1' : '#059669'))),
+    rateTxt: '€' + c.rate, valTxt: '€' + (c.agreed * c.rate).toLocaleString('en-US'), pctLeft, barColor: (left <= 0.10 ? '#F43F5E' : (left <= 0.20 ? '#F59E0B' : (left <= 0.30 ? '#6366F1' : '#059669'))),
     remColor: left <= 0.10 ? '#BE123C' : (left <= 0.20 ? '#B45309' : '#141A2E'),
     href: 'ContractDetail.dc.html' });
 });
@@ -478,16 +424,10 @@ const sel = s.sel || 'bp';
 const ctySel = s.cty || '';
 const ctyOpts = S.map((x) => x.name).sort();
 const list = (f === 'all' ? S : S.filter((x) => (f === 'co' ? x.type === 'Company' : x.type === 'Freelancer'))).filter((x) => !ctySel || x.name === ctySel);
-const rows = list.map((x) => Object.assign({}, x, { sel: x.id === sel ? 'sel' : '', pick: () => set({ sel: x.id }) }));
+const rows = list.map((x) => Object.assign({}, x, { href: x.type === 'Freelancer' ? 'SupplierFreelancer.dc.html' : 'SupplierDetail.dc.html' }));
 const filters = [['all','All',S.length],['co','Companies',S.filter((x) => x.type === 'Company').length],['fr','Freelancers',S.filter((x) => x.type === 'Freelancer').length]]
   .map(([k, label, count]) => ({ label, count, cls: f === k ? 'on' : '', pick: () => set({ f: k }) }));
-const cur0 = (ctySel && S.find((x) => x.name === ctySel)) || S.find((x) => x.id === sel) || S[0];
-const scs = cur0.scs;
-const cur1 = Object.assign({}, cur0, { ini: cur0.name.split(' ').filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join(''), nC: scs.length, nP: cur0.people.length,
-  contracts: scs.map((sc) => Object.assign({}, CONTRACTS.find((c) => c.sc === sc) || { sc, name: '', client: '', pct: 0, pctLeft: 0, status: '', tone: 'neu' },
-    { n: cur0.people.filter((p) => p.as.some((a) => a.sc === sc)).length, nDisc: cur0.people.reduce((k, p) => k + p.as.filter((a) => a.sc === sc && a.hasDisc).length, 0) })) });
-const cur = Object.assign({}, cur1, { contracts: cur1.contracts.map((c) => Object.assign({}, c, { hasDisc: c.nDisc > 0, discLabel: c.nDisc + (c.nDisc > 1 ? ' invoice discrepancies' : ' invoice discrepancy') })) });
-const v = { rows, filters, cur, ctySel, ctyOpts, pickCty: (e) => set({ cty: e.target.value }) };
+const v = { rows, filters, ctySel, ctyOpts, pickCty: (e) => set({ cty: e.target.value }) };
 
     return Object.assign(base, v);
   }

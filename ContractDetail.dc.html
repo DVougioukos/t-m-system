@@ -228,24 +228,28 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 </div>
 <sc-if value="{{ notEditing }}" hint-placeholder-val="{{ true }}">
 <div class="kvl" style="margin-top: 22px; row-gap: 26px">
+<div><div class="k">Contract ID</div><div class="v">SC-2026-014</div></div>
+<div><div class="k">Contract Name</div><div class="v">Data Platform Services</div></div>
 <div><div class="k">Client</div><div class="v">Northwind Agency</div></div>
 <div><div class="k">Contractor</div><div class="v">Arcadia Systems S.A.</div></div>
-<div><div class="k">Contract Name</div><div class="v">Data Platform Services</div></div>
+<div><div class="k">Our Role</div><div class="v"><span class="b info">Lead</span></div></div>
+<div><div class="k">Framework Contract</div><div class="v">FC-2025-004</div><div class="mut sm">IT Services Framework</div></div>
 <div><div class="k">Duration</div><div class="v">01 Feb 2026 – 31 Jan 2027</div></div>
 <div><div class="k">Agreed Days</div><div class="v">660</div></div>
-<div><div class="k">Sales Rate</div><div class="v">€520 / Day</div></div>
 <div><div class="k">Contract Value</div><div class="v">€343,200</div></div>
 </div>
 </sc-if>
 <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px">
+<div class="fl"><label for="e0">Contract ID</label><input id="e0" class="in" value="SC-2026-014"></div>
 <div class="fl"><label for="e1">Client</label><input id="e1" class="in" value="Northwind Agency"></div>
 <div class="fl"><label for="e1b">Contractor</label><input id="e1b" class="in" value="Arcadia Systems S.A."></div>
+<div class="fl"><label for="e1c">Our Role</label><select id="e1c" class="in"><option>Lead</option><option>Consortium Member</option></select></div>
 <div class="fl"><label for="e2">Contract Name</label><input id="e2" class="in" value="Data Platform Services"></div>
+<div class="fl"><label for="e2b">Framework Contract</label><input id="e2b" class="in" value="FC-2025-004 · IT Services Framework"></div>
 <div class="fl"><label for="e3">Start Date</label><input id="e3" class="in" value="01 Feb 2026"></div>
 <div class="fl"><label for="e4">End Date</label><input id="e4" class="in" value="31 Jan 2027"></div>
 <div class="fl"><label for="e5">Agreed Days</label><input id="e5" class="in" value="660"></div>
-<div class="fl"><label for="e6">Sales Rate (€/Day)</label><input id="e6" class="in" value="520.00"></div>
 </div>
 </sc-if>
 </section>
@@ -280,13 +284,13 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 <sc-if value="{{ isRes }}" hint-placeholder-val="{{ true }}">
 <div class="tw" style="margin-top: 6px"><table class="t">
-<thead><tr><th>Consultant</th><th>Supplier</th><th>PO</th><th class="n">Purchase rate</th><th class="n">Allocated</th><th class="n">Consumed</th><th class="n">Remaining</th><th>Period</th><th>Oct timesheet</th></tr></thead>
+<thead><tr><th>Consultant</th><th>Supplier</th><th>PO</th><th class="n">Purchase rate</th><th class="n">Sales rate</th><th class="n">Allocated</th><th class="n">Consumed</th><th class="n">Remaining</th><th>Period</th></tr></thead>
 <tbody>
 <sc-for list="{{ resources }}" as="r" hint-placeholder-count="3">
 <tr><td><div class="row" style="gap: 10px; flex-wrap: nowrap"><span class="av l">{{ r.ini }}</span><div><div class="b6">{{ r.name }}</div><div class="mut sm">{{ r.role }}</div></div></div></td>
 <td><a class="rl" href="Suppliers.dc.html">{{ r.sup }}</a><div class="mut sm">{{ r.type }}</div></td>
-<td>{{ r.po }}</td><td class="n">{{ r.rate }}</td><td class="n">{{ r.alloc }}</td><td class="n">{{ r.used }}</td><td class="n b6">{{ r.rem }}</td>
-<td class="sm">{{ r.period }}</td><td><span class="b {{ r.tone }}">{{ r.ts }}</span></td></tr>
+<td>{{ r.po }}</td><td class="n">{{ r.rate }}</td><td class="n b6">{{ r.srate }}</td><td class="n">{{ r.alloc }}</td><td class="n">{{ r.used }}</td><td class="n b6">{{ r.rem }}</td>
+<td class="sm">{{ r.period }}</td></tr>
 </sc-for>
 </tbody></table></div>
 </sc-if>
@@ -468,9 +472,9 @@ const tdefs = [['res','Resources (3)'],['ts','Timesheets'],['inv','Invoices'],['
 const tabs = tdefs.map(([k, label]) => ({ label, cls: tab === k ? 'on' : '', pick: () => set({ tab: k }) }));
 const monthNames = ['Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
 const R = [
- { ini:'EP', name:'Elena Papadaki', role:'Senior Data Engineer', sup:'Brightpath Consulting Ltd', type:'Company · Ireland', po:'PO-2026-0412', rate:'€400', alloc:220, period:'01 Feb 2026 – 31 Jan 2027', ts:'Validated · 18 d', tone:'ok', days:[20,22,19,20,21,17,17,21,18], st:['ok','ok','ok','ok','ok','ok','ok','ok','ok'] },
- { ini:'LW', name:'Lukas Weber', role:'Data Architect', sup:'Kovacs IT Kft', type:'Company · Hungary', po:'PO-2026-0413', rate:'€410', alloc:220, period:'01 Feb 2026 – 31 Jan 2027', ts:'Validated · 18 d', tone:'ok', days:[20,22,20,20,22,16,12,18,18], st:['ok','ok','ok','ok','ok','ok','ok','ok','ok'] },
- { ini:'MR', name:'Marco Rossi', role:'BI Developer', sup:'Marco Rossi', type:'Freelancer · Italy', po:'PO-2026-0414', rate:'€390', alloc:220, period:'01 Feb 2026 – 31 Jan 2027', ts:'Overdue', tone:'bad', days:[20,22,19,20,21,17,14,22,null], st:['ok','ok','ok','ok','ok','ok','ok','ok','bad'] }
+ { ini:'EP', name:'Elena Papadaki', role:'Senior Data Engineer', sup:'Brightpath Consulting Ltd', type:'Company · Ireland', po:'PO-2026-0412', rate:'€400', srate:'€540', alloc:220, period:'01 Feb 2026 – 31 Jan 2027', ts:'Validated · 18 d', tone:'ok', days:[20,22,19,20,21,17,17,21,18], st:['ok','ok','ok','ok','ok','ok','ok','ok','ok'] },
+ { ini:'LW', name:'Lukas Weber', role:'Data Architect', sup:'Kovacs IT Kft', type:'Company · Hungary', po:'PO-2026-0413', rate:'€410', srate:'€560', alloc:220, period:'01 Feb 2026 – 31 Jan 2027', ts:'Validated · 18 d', tone:'ok', days:[20,22,20,20,22,16,12,18,18], st:['ok','ok','ok','ok','ok','ok','ok','ok','ok'] },
+ { ini:'MR', name:'Marco Rossi', role:'BI Developer', sup:'Marco Rossi', type:'Freelancer · Italy', po:'PO-2026-0414', rate:'€390', srate:'€460', alloc:220, period:'01 Feb 2026 – 31 Jan 2027', ts:'Overdue', tone:'bad', days:[20,22,19,20,21,17,14,22,null], st:['ok','ok','ok','ok','ok','ok','ok','ok','bad'] }
 ];
 const resources = R.map((r) => { const used = r.days.reduce((a, d) => a + (d || 0), 0); return Object.assign({}, r, { used, rem: r.alloc - used, cells: r.days.map((d, i) => ({ d: d == null ? '—' : d, tone: r.st[i] })) }); });
 const months = monthNames.map((m, i) => { const d = R.reduce((a, r) => a + (r.days[i] || 0), 0); return { m, d, h: Math.round(d / 70 * 90), c: i === 8 ? '#C7D2FE' : '#6366F1' }; });

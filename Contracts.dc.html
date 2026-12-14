@@ -232,16 +232,18 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 <section class="card grow" style="padding: 8px 8px 4px">
 <div class="tw"><table class="t">
-<thead><tr><th>Specific Contract</th><th>Client</th><th>Duration</th><th class="n">Consultants</th><th class="n">Agreed days</th><th class="n">Consumed</th><th class="n">Remaining</th><th>Consumption</th><th class="n">Sales rate</th><th>Status</th></tr></thead>
+<thead><tr><th>Specific Contract</th><th>Framework Contract</th><th>Client</th><th>Our role</th><th>Duration</th><th class="n">Consultants</th><th class="n">Agreed days</th><th class="n">Consumed</th><th class="n">Remaining</th><th>Consumption</th><th class="n">Contract value</th><th>Status</th></tr></thead>
 <tbody>
 <sc-for list="{{ pageRows }}" as="c" hint-placeholder-count="10">
 <tr>
 <td><a class="rl" href="{{ c.href }}">{{ c.sc }}</a><div class="mut sm">{{ c.name }}</div></td>
+<td><span class="b6">{{ c.fc }}</span><div class="mut sm">{{ c.fcName }}</div></td>
 <td>{{ c.client }}</td>
+<td><span class="b {{ c.roleTone }}">{{ c.role }}</span></td>
 <td class="sm">{{ c.start }} – {{ c.end }}</td>
 <td class="n">{{ c.res }}</td><td class="n">{{ c.agreed }}</td><td class="n">{{ c.used }}</td><td class="n b6">{{ c.rem }}</td>
 <td style="min-width: 150px"><div class="row" style="gap: 8px; flex-wrap: nowrap"><div class="bar" style="flex: 1"><span style="width: {{ c.pct }}%; background: {{ c.barColor }}"></span></div><span class="sm mut num">{{ c.pct }}%</span></div></td>
-<td class="n">{{ c.rateTxt }}</td>
+<td class="n">{{ c.valTxt }}</td>
 <td><span class="b {{ c.tone }}">{{ c.status }}</span></td>
 </tr>
 </sc-for>
@@ -388,6 +390,9 @@ const CONTRACTS = [
  { sc:'SC-2026-016', name:'DevOps Enablement', client:'Helios Authority', start:'01 Jul 2026', end:'30 Jun 2027', res:2, agreed:440, used:150, rate:500, endIn:212 },
  { sc:'SC-2026-018', name:'Data Governance', client:'Meridian Bank', start:'01 Aug 2026', end:'31 Jul 2027', res:3, agreed:660, used:160, rate:480, endIn:243 }
 ].map((c) => {
+  const FW = { 'Northwind Agency':['FC-2025-004','IT Services Framework'], 'Helios Authority':['FC-2024-011','Cloud & Security Framework'], 'Meridian Bank':['FC-2025-002','Digital Transformation Framework'], 'Aegean Digital Office':['FC-2025-007','Data & Analytics Framework'], 'Orion Public Agency':['FC-2024-015','Consulting Services Framework'] };
+  c = Object.assign({}, c, { fc: FW[c.client][0], fcName: FW[c.client][1], role: ({ 'SC-2026-002':'Consortium Member', 'SC-2026-011':'Consortium Member', 'SC-2026-018':'Consortium Member' })[c.sc] || 'Lead' });
+  c.roleTone = c.role === 'Lead' ? 'info' : 'neu';
   const rem = c.agreed - c.used;
   const pct = Math.round((c.used / c.agreed) * 100);
   const left = rem / c.agreed; const pctLeft = Math.round(left * 100);
@@ -395,7 +400,7 @@ const CONTRACTS = [
   if (left <= 0.20) { status = 'Alert · ' + pctLeft + '% left'; tone = 'bad'; key = 'alert'; }
   else if (c.endIn <= 45) { status = 'Ends in ' + c.endIn + ' days'; tone = 'warn'; key = 'ending'; }
   return Object.assign({}, c, { rem, pct, status, tone, key,
-    rateTxt: '€' + c.rate, pctLeft, barColor: (left <= 0.10 ? '#F43F5E' : (left <= 0.20 ? '#F59E0B' : (left <= 0.30 ? '#6366F1' : '#059669'))),
+    rateTxt: '€' + c.rate, valTxt: '€' + (c.agreed * c.rate).toLocaleString('en-US'), pctLeft, barColor: (left <= 0.10 ? '#F43F5E' : (left <= 0.20 ? '#F59E0B' : (left <= 0.30 ? '#6366F1' : '#059669'))),
     remColor: left <= 0.10 ? '#BE123C' : (left <= 0.20 ? '#B45309' : '#141A2E'),
     href: 'ContractDetail.dc.html' });
 });
