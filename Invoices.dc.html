@@ -84,7 +84,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .bar{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:80px}
 .bar>span{display:block;height:100%;border-radius:99px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{height:34px;padding:0 14px;border-radius:10px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:#141A2E;border-color:#141A2E;color:#fff}
 .tabs{display:flex;gap:2px;border-bottom:1px solid #E3E6EE;flex-wrap:wrap}
 .tab{background:none;border:0;font:inherit;font-weight:600;color:#586176;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
@@ -188,8 +188,8 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <div class="ng"><span class="lbl">Workspace</span></div>
 <a href="Main.dc.html" aria-label="Overview"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span class="lbl">Overview</span></a>
 <div class="ng"><span class="lbl">Records</span></div>
-<a href="Contracts.dc.html" aria-label="Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Contracts</span></a>
-<a href="Suppliers.dc.html" aria-label="Suppliers"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Suppliers</span></a>
+<a href="Contracts.dc.html" aria-label="Specific Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Specific Contracts</span></a>
+<a href="Suppliers.dc.html" aria-label="Resources"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Resources</span></a>
 <div class="ng"><span class="lbl">Operations</span></div>
 <a href="Timesheets.dc.html" aria-label="Timesheets"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lbl">Timesheets</span><span class="cnt lbl">5</span><span class="pip" aria-hidden="true"></span></a>
 <a href="Invoices.dc.html" class="on" aria-current="page" aria-label="Invoices"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span class="lbl">Invoices</span><span class="cnt lbl">3</span><span class="pip" aria-hidden="true"></span></a>
@@ -204,7 +204,6 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <div class="hrow">
 <nav class="bc" aria-label="Breadcrumb"><ol><li><a href="Main.dc.html"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span>Overview</span></a></li><li class="bsep" aria-hidden="true"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li><li><span class="bcur" aria-current="page"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span>Invoices</span></span></li></ol></nav>
 <div class="row" style="margin-left: auto; flex: 1 1 320px; justify-content: flex-end">
-<span class="hchip"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>30 Nov 2026 · October Cycle</span>
 
 <button class="hbtn" aria-label="Notifications, 5 new"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="hdot" aria-hidden="true"></span></button>
 </div>
@@ -239,24 +238,24 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button class="chip {{ f.cls }}" onClick="{{ f.pick }}">{{ f.label }} <span style="opacity: .7">{{ f.count }}</span></button></sc-for>
 </div>
 <div class="row">
-<label class="srch" style="width: 260px; flex: none; background: #fff"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search invoices</span><input type="search" placeholder="Search Invoice, Supplier Or PO" value="{{ q }}" onChange="{{ setQ }}"></label>
+<label class="srch" style="width: 280px; flex: none; background: #fff"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search invoices</span><input type="search" placeholder="Search Invoice, Supplier Or PO" value="{{ q }}" onChange="{{ setQ }}"></label>
 </div>
 </div>
 <div class="row" style="gap: 12px 24px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EEF0F5">
-<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Framework Contract</span><select class="in" style="width: 260px" value="{{ fcSel }}" onChange="{{ pickFc }}"><option value="">All Framework Contracts</option><sc-for list="{{ fcOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
-<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Client</span><select class="in" style="width: 220px" value="{{ clSel }}" onChange="{{ pickCl }}"><option value="">All Clients</option><sc-for list="{{ clOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
-<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Contract ID</span><select class="in" style="width: 200px" value="{{ supSel }}" onChange="{{ pickSup }}"><option value="">All Contracts</option><sc-for list="{{ supOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Framework Contract ID</span><select class="in" style="width: 150px" value="{{ fcSel }}" onChange="{{ pickFc }}"><option value="">All</option><sc-for list="{{ fcOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Client</span><select class="in" style="width: 240px" value="{{ clSel }}" onChange="{{ pickCl }}"><option value="">All</option><sc-for list="{{ clOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Specific Contract ID</span><select class="in" style="width: 150px" value="{{ supSel }}" onChange="{{ pickSup }}"><option value="">All</option><sc-for list="{{ supOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 </div>
 </div>
 
 <section class="card grow" style="padding: 8px">
 <div class="tw"><table class="t">
-<thead><tr><th>Invoice</th><th>Supplier · consultant</th><th>Contract</th><th>PO on invoice · valid PO</th><th class="n">Days invoiced</th><th class="n">Timesheet days</th><th class="n">Rate invoiced</th><th class="n">Agreed rate</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead>
+<thead><tr><th>Invoice</th><th>Supplier · consultant</th><th>Specific Contract</th><th>PO on invoice · valid PO</th><th class="n">Days / Hours Invoiced</th><th class="n">Timesheet Days / Hours</th><th class="n">Rate invoiced</th><th class="n">Agreed rate</th><th class="n">Amount</th><th>Status</th><th></th></tr></thead>
 <tbody>
 <sc-for list="{{ pageRows }}" as="i" hint-placeholder-count="10">
 <tr>
-<td><sc-if value="{{ i.received }}" hint-placeholder-val="{{ true }}"><a class="rl" href="{{ i.href }}">{{ i.no }}</a></sc-if><sc-if value="{{ i.expected }}" hint-placeholder-val="{{ false }}"><span class="mut b6">Not yet received</span></sc-if><div class="mut sm">{{ i.recTxt }}</div></td>
-<td><div class="b6">{{ i.sup }}</div><div class="mut sm">{{ i.con }}</div></td>
+<td><sc-if value="{{ i.received }}" hint-placeholder-val="{{ true }}"><a class="rl" href="{{ i.href }}">{{ i.no }}</a></sc-if><sc-if value="{{ i.expected }}" hint-placeholder-val="{{ false }}"><span class="mut b6">Not yet received</span></sc-if><div class="mut sm">{{ i.recTxt }}</div><span class="b {{ i.typCls }}" style="margin-top: 4px">{{ i.typ }}</span></td>
+<td><div class="b6">{{ i.sup }}</div><div class="mut sm">{{ i.conTxt }}</div></td>
 <td class="sm"><a class="rl" href="ContractDetail.dc.html" style="font-weight: 600">{{ i.sc }}</a></td>
 <td class="sm"><div style="color: {{ i.pC }}; font-weight: {{ i.pW }}">{{ i.poiTxt }}</div><div class="mut sm">Valid: {{ i.po }}</div></td>
 <td class="n"><span style="color: {{ i.dC }}; font-weight: {{ i.dW }}">{{ i.di }}</span></td><td class="n">{{ i.dt }}</td>
@@ -288,7 +287,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <p class="mut">{{ upDesc }}</p>
 <sc-if value="{{ typeLocked }}" hint-placeholder-val="{{ false }}"><div class="fl"><label for="updtl">Document Type</label><div id="updtl" class="in" aria-readonly="true" style="display: flex; align-items: center; gap: 8px; background: #F4F6FA; color: #141A2E; cursor: default"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A93A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{{ lockLabel }}<span class="mut sm" style="margin-left: auto">Only This Type Can Be Uploaded Here</span></div></div></sc-if><sc-if value="{{ typeFree }}" hint-placeholder-val="{{ true }}"><div class="fl"><label for="updt">Document Type <span style="color: #CC0066">*</span></label><select id="updt" class="in" required="" aria-required="true" value="{{ upType }}" onChange="{{ setUpType }}"><option value="" disabled="">Select document type</option><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></sc-if>
 <div class="drop"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CC0066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg><strong style="color: #141A2E">Drop Files Here Or Browse</strong><span class="sm">PDF, DOCX, XLSX, EML or scanned images · up to 25 MB · several files at once</span></div>
-<div class="fl"><label for="uprec">Match To Record <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
+<div class="fl"><label for="uprec">Match To Specific Contract <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
 <div class="row" style="justify-content: space-between"><span class="mut sm"><span style="color: #CC0066">*</span> Required</span><div class="row"><button class="btn" onClick="{{ closeUpload }}">Cancel</button><button class="btn p" disabled="{{ cannotProcess }}" style="opacity: {{ procOpacity }}" onClick="{{ processUpload }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg>Process Document</button></div></div>
 </div>
 </div>
@@ -313,7 +312,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
 <div class="botp" role="dialog" aria-label="ConTrack Assistant">
-<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Specific Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
 <div class="botm">
 <sc-for list="{{ chatList }}" as="m" hint-placeholder-count="2"><div class="msg" style="align-self: {{ m.al }}; background: {{ m.bg }}; color: {{ m.fg }}; border: {{ m.bd }}">{{ m.t }}</div></sc-for>
 <sc-if value="{{ chatFresh }}" hint-placeholder-val="{{ true }}"><div class="botsug"><sc-for list="{{ chatSug }}" as="q" hint-placeholder-count="3"><button onClick="{{ q.go }}">{{ q.t }}</button></sc-for></div></sc-if>
@@ -386,7 +385,7 @@ class Component extends DCLogic {
       chatOpen: !!s.chatOpen, toggleChat: () => set({ chatOpen: !s.chatOpen }),
       chatList: chatMsgs.map((m) => m.who === 'me' ? { t: m.t, al: 'flex-end', bg: '#172036', fg: '#fff', bd: '0' } : { t: m.t, al: 'flex-start', bg: '#fff', fg: '#141A2E', bd: '1px solid #E3E7EF' }),
       chatFresh: chatMsgs.length === 1,
-      chatSug: ['Which Timesheets Are Overdue?', 'Which Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
+      chatSug: ['Which Timesheets Are Overdue?', 'Which Specific Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
       chatQ: s.chatQ || '', setChatQ: (e) => set({ chatQ: e.target.value }),
       chatKey: (e) => { if (e.key === 'Enter') askBot(e.target.value); },
       sendChat: () => askBot(s.chatQ),
@@ -405,11 +404,14 @@ const I0 = [
  { no:'INV-ND-2026-77', rec:'08 Nov', sup:'Nordlys Data', con:'Sofia Lind', po:'PO-2026-0398', di:20, dt:20, ri:'€395', ra:'€395', amt:'€7,900', k:'ok', detail:'', act:'View' },
  { no:'INV-VS/10/26', rec:'09 Nov', sup:'Vistula Software', con:'Tomasz Nowak', po:'PO-2026-0401', di:21, dt:21, ri:'€380', ra:'€380', amt:'€7,980', k:'ok', detail:'', act:'View' },
  { no:'INV-BC-2026-31', rec:'06 Nov', sup:'Baltic Code', con:'Kadri Tamm', po:'PO-2026-0391', di:22, dt:22, ri:'€430', ra:'€430', amt:'€9,460', k:'ok', detail:'', act:'View' },
+ { no:'FEE-BP-2026-41', rec:'26 Nov', sup:'Brightpath Consulting', con:'Elena Papadaki', typ:'Fee', fk:'Agency fee', po:'PO-2026-0412', di:18, dt:18, ri:'€15', ra:'€15', amt:'€270', k:'ok', detail:'', act:'View' },
+ { no:'FEE-KV-0388', rec:'21 Nov', sup:'Kovacs IT', con:'Lukas Weber', typ:'Fee', fk:'Agency fee', po:'PO-2026-0413', di:19, dt:19, ri:'€12', ra:'€12', amt:'€228', k:'ok', detail:'', act:'View' },
+ { no:'FEE-ND-2026-12', rec:'10 Nov', sup:'Nordlys Data', con:'Marco Rossi', typ:'Fee', fk:'Referral fee', po:'PO-2026-0514', di:22, dt:'—', ri:'€10', ra:'€10', amt:'€220', k:'wait', detail:'Timesheet still missing', act:'Open' },
  { no:'INV-BP-2026-119', rec:'25 Nov', sup:'Brightpath Consulting', con:'Niamh Byrne', po:'PO-2026-0420', di:20, dt:20, ri:'€400', ra:'€400', amt:'€8,000', k:'ok', detail:'', act:'View' },
  { id:'e1', sup:'Alpine Data GmbH', con:'Felix Hofer', po:'PO-2026-0423', dt:20, ra:'€420', amt:'€8,400', k:'nr', detail:'Expected · usually end of month' },
  { id:'e2', sup:'Hansa Nordic Consulting', con:'Astrid Lund', po:'PO-2026-0427', dt:21, ra:'€410', amt:'€8,610', k:'nr', detail:'Expected · usually end of month' },
- { id:'e3', sup:'Freelancer', con:'Clara Vidal', po:'PO-2026-0428', dt:19, ra:'€395', amt:'€7,505', k:'nr', detail:'Expected · 26 days since month end' },
- { id:'e4', sup:'Freelancer', con:'Marco Rossi', po:'PO-2026-0414', dt:'—', ra:'€390', amt:'—', k:'nr', detail:'Timesheet still missing' }
+ { id:'e3', sup:'Vidal Conseil SASU', con:'Clara Vidal', po:'PO-2026-0428', dt:'152 h', ra:'€49/h', amt:'€7,448', k:'nr', detail:'Expected · 26 days since month end' },
+ { id:'e4', sup:'MR Data Solutions S.r.l.', con:'Marco Rossi', po:'PO-2026-0414', dt:'—', ra:'€390', amt:'—', k:'nr', detail:'Timesheet still missing' }
 ];
 const MONTHS = ['aug','sep','oct','nov'];
 const MN = { aug:'August 2026', sep:'September 2026', oct:'October 2026', nov:'November 2026' };
@@ -427,7 +429,7 @@ const HREF = { ok:'InvoiceVerified.dc.html', disc:'InvoiceVerify.dc.html', wait:
 const ST = { ok:['Verified · Ready For Payment','ok'], disc:['Discrepancy','bad'], wait:['Waiting For Timesheet','warn'], nr:['Not Received','neu'] };
 const all = I1.map((i) => {
   const received = i.k !== 'nr';
-  return Object.assign({}, i, { sc: SCM[i.con] || '—', href: HREF[i.k], received, expected: !received, res: ST[i.k][0], tone: ST[i.k][1],
+  return Object.assign({}, i, { typ: i.typ || 'Service', typCls: i.typ === 'Fee' ? 'inv' : 'neu', conTxt: i.typ === 'Fee' ? i.con + ' · ' + i.fk : i.con, sc: SCM[i.con] || '—', href: HREF[i.k], received, expected: !received, res: ST[i.k][0], tone: ST[i.k][1],
     recTxt: received ? 'Received ' + i.rec : 'Expected for ' + MN[mKey].split(' ')[0], detail: received ? i.detail : '', di: received ? i.di : '—', ri: received ? i.ri : '—',
     poiTxt: received ? (i.poi || i.po) : '—', pC: (received && i.poi && i.poi !== i.po) ? red : '#141A2E', pW: (received && i.poi && i.poi !== i.po) ? 700 : 400,
     dC: i.badD ? red : '#141A2E', dW: i.badD ? 700 : 400, rC: i.badR ? red : '#141A2E', rW: i.badR ? 700 : 400,
@@ -443,7 +445,7 @@ const fcOf = (i) => (FWC[clOf(i)] || [''])[0];
 const fcSel = s.fc || '';
 const clSel = s.cl || '';
 const clOpts = Array.from(new Set(all.map(clOf).filter(Boolean))).sort();
-const fcOpts = Array.from(new Set(all.map(fcOf).filter(Boolean))).sort().map((v) => ({ v, l: v + ' · ' + FWC[Object.keys(FWC).find((k) => FWC[k][0] === v)][1] }));
+const fcOpts = Array.from(new Set(all.map(fcOf).filter(Boolean))).sort().map((v) => ({ v, l: v }));
 const supSel = s.sup || '';
 const supOpts = Array.from(new Set(all.map((i) => i.sc).filter((x) => x !== '—'))).sort();
 const pool = all.filter((i) => (!q || [i.no || '', i.con, i.sup, i.po, SCM[i.con] || ''].join(' ').toLowerCase().includes(q)) && (!supSel || i.sc === supSel) && (!clSel || clOf(i) === clSel) && (!fcSel || fcOf(i) === fcSel));

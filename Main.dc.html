@@ -84,7 +84,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .bar{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:80px}
 .bar>span{display:block;height:100%;border-radius:99px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{height:34px;padding:0 14px;border-radius:10px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:#141A2E;border-color:#141A2E;color:#fff}
 .tabs{display:flex;gap:2px;border-bottom:1px solid #E3E6EE;flex-wrap:wrap}
 .tab{background:none;border:0;font:inherit;font-weight:600;color:#586176;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
@@ -188,8 +188,8 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <div class="ng"><span class="lbl">Workspace</span></div>
 <a href="Main.dc.html" class="on" aria-current="page" aria-label="Overview"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span class="lbl">Overview</span></a>
 <div class="ng"><span class="lbl">Records</span></div>
-<a href="Contracts.dc.html" aria-label="Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Contracts</span></a>
-<a href="Suppliers.dc.html" aria-label="Suppliers"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Suppliers</span></a>
+<a href="Contracts.dc.html" aria-label="Specific Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Specific Contracts</span></a>
+<a href="Suppliers.dc.html" aria-label="Resources"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Resources</span></a>
 <div class="ng"><span class="lbl">Operations</span></div>
 <a href="Timesheets.dc.html" aria-label="Timesheets"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lbl">Timesheets</span><span class="cnt lbl">5</span><span class="pip" aria-hidden="true"></span></a>
 <a href="Invoices.dc.html" aria-label="Invoices"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span class="lbl">Invoices</span><span class="cnt lbl">3</span><span class="pip" aria-hidden="true"></span></a>
@@ -204,7 +204,6 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <div class="hrow">
 <nav class="bc" aria-label="Breadcrumb"><ol><li><span class="bcur" aria-current="page"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span>Overview</span></span></li></ol></nav>
 <div class="row" style="margin-left: auto; flex: 1 1 320px; justify-content: flex-end">
-<span class="hchip"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>30 Nov 2026 · October Cycle</span>
 
 <button class="hbtn" aria-label="Notifications, 5 new"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="hdot" aria-hidden="true"></span></button>
 </div>
@@ -218,10 +217,11 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 
 
-<div class="kpis">
-<a class="kpi" href="Contracts.dc.html"><span class="kl">Active Contracts</span><span class="kv">11</span><span class="ks">€2.36M Total Contract Value</span></a>
+<div class="kpis" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+<a class="kpi" href="Contracts.dc.html"><span class="kl">Active Specific Contracts</span><span class="kv">11</span><span class="ks">€2.36M Total Contract Value</span></a>
 <a class="kpi" href="Suppliers.dc.html"><span class="kl">Active Consultants</span><span class="kv">24</span><span class="ks">Across 11 Suppliers</span></a>
 <a class="kpi" href="Timesheets.dc.html"><span class="kl">Overdue Timesheets</span><span class="kv">5</span><span class="ks">October 2026</span></a>
+<a class="kpi" href="Contracts.dc.html"><span class="kl">Specific Contracts Ending Soon</span><span class="kv" style="color: #B45309">{{ endSoon }}</span><span class="ks">Within 45 Days</span></a>
 <a class="kpi" href="Contracts.dc.html"><span class="kl">Consumption Alerts</span><span class="kv" style="color: #A3241A">3</span><span class="ks">≤ 20% Of Agreed Days Left</span></a>
 <a class="kpi" href="Invoices.dc.html"><span class="kl">Invoices To Review</span><span class="kv">3</span><span class="ks">2 With Discrepancies</span></a>
 </div>
@@ -247,7 +247,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 <div class="cols grow" style="align-items: stretch">
 <section class="card" style="flex: 1.5 1 520px; min-width: 0; display: flex; flex-direction: column">
-<div class="ch"><h2>Contracts Nearing Expiration</h2><a class="btn sm soft" href="Contracts.dc.html">All Contracts<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+<div class="ch"><h2>Specific Contracts Nearing Expiration</h2><a class="btn sm soft" href="Contracts.dc.html">All Specific Contracts<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></a></div>
 <div class="list" style="flex: 1; justify-content: space-between">
 <sc-for list="{{ top }}" as="c" hint-placeholder-count="4">
 <a href="{{ c.href }}" class="li" style="text-decoration: none; color: #141A2E; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) 96px; gap: 18px">
@@ -305,7 +305,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <p class="mut">{{ upDesc }}</p>
 <sc-if value="{{ typeLocked }}" hint-placeholder-val="{{ false }}"><div class="fl"><label for="updtl">Document Type</label><div id="updtl" class="in" aria-readonly="true" style="display: flex; align-items: center; gap: 8px; background: #F4F6FA; color: #141A2E; cursor: default"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A93A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{{ lockLabel }}<span class="mut sm" style="margin-left: auto">Only This Type Can Be Uploaded Here</span></div></div></sc-if><sc-if value="{{ typeFree }}" hint-placeholder-val="{{ true }}"><div class="fl"><label for="updt">Document Type <span style="color: #CC0066">*</span></label><select id="updt" class="in" required="" aria-required="true" value="{{ upType }}" onChange="{{ setUpType }}"><option value="" disabled="">Select document type</option><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></sc-if>
 <div class="drop"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CC0066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg><strong style="color: #141A2E">Drop Files Here Or Browse</strong><span class="sm">PDF, DOCX, XLSX, EML or scanned images · up to 25 MB · several files at once</span></div>
-<div class="fl"><label for="uprec">Match To Record <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
+<div class="fl"><label for="uprec">Match To Specific Contract <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
 <div class="row" style="justify-content: space-between"><span class="mut sm"><span style="color: #CC0066">*</span> Required</span><div class="row"><button class="btn" onClick="{{ closeUpload }}">Cancel</button><button class="btn p" disabled="{{ cannotProcess }}" style="opacity: {{ procOpacity }}" onClick="{{ processUpload }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg>Process Document</button></div></div>
 </div>
 </div>
@@ -330,7 +330,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
 <div class="botp" role="dialog" aria-label="ConTrack Assistant">
-<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Specific Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
 <div class="botm">
 <sc-for list="{{ chatList }}" as="m" hint-placeholder-count="2"><div class="msg" style="align-self: {{ m.al }}; background: {{ m.bg }}; color: {{ m.fg }}; border: {{ m.bd }}">{{ m.t }}</div></sc-for>
 <sc-if value="{{ chatFresh }}" hint-placeholder-val="{{ true }}"><div class="botsug"><sc-for list="{{ chatSug }}" as="q" hint-placeholder-count="3"><button onClick="{{ q.go }}">{{ q.t }}</button></sc-for></div></sc-if>
@@ -403,7 +403,7 @@ class Component extends DCLogic {
       chatOpen: !!s.chatOpen, toggleChat: () => set({ chatOpen: !s.chatOpen }),
       chatList: chatMsgs.map((m) => m.who === 'me' ? { t: m.t, al: 'flex-end', bg: '#172036', fg: '#fff', bd: '0' } : { t: m.t, al: 'flex-start', bg: '#fff', fg: '#141A2E', bd: '1px solid #E3E7EF' }),
       chatFresh: chatMsgs.length === 1,
-      chatSug: ['Which Timesheets Are Overdue?', 'Which Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
+      chatSug: ['Which Timesheets Are Overdue?', 'Which Specific Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
       chatQ: s.chatQ || '', setChatQ: (e) => set({ chatQ: e.target.value }),
       chatKey: (e) => { if (e.key === 'Enter') askBot(e.target.value); },
       sendChat: () => askBot(s.chatQ),
@@ -442,6 +442,7 @@ const rem = (s.reminded || {});
 const remind = (id, who) => remindPop({ kind: 'Timesheet', org: 'Freelancer', con: who, sc: 'SC-2026-014', po: 'PO-2026-0414', period: 'October 2026', due: '5 November', mark: { reminded: Object.assign({}, rem, { [id]: true }) } });
 const tc = (t) => String(t).replace(/(^|[\s(“])(\p{Ll})/gu, (m, p, c) => p + c.toUpperCase());
 const attention = [
+ { tag:'Contract End', tone:'warn', title:'SC-2026-003 ERP Integration — ends in 31 days', meta:'Meridian Bank · ends 31 Dec 2026 · decide on renewal or extension', act:'Open', href:'ContractDetail.dc.html' },
  { tag:'Consumption', tone:'bad', title:'SC-2026-002 Security Operations — 21 days left', meta:'Helios Authority · below the 20% threshold since 2 Oct · extension under discussion', act:'Follow up', href:'ContractDetail.dc.html' },
  { tag:'Invoice', tone:'inv', title:'INV-BP-2026-118 — daily rate €450 vs agreed €400', meta:'Brightpath Consulting · PO-2026-0412 · October 2026 · +€900', act:'Review', href:'InvoiceVerify.dc.html' },
  { tag:'Timesheet', tone:'warn', title:'Marco Rossi — October timesheet overdue', meta:'Freelancer · SC-2026-014 · 2 reminders sent, last on 26 Nov', act: rem.mr ? 'Sent' : 'Remind', run: remind('mr','Marco Rossi') },
@@ -476,7 +477,7 @@ const ts = { key, segs, due: d.due, rec, pct: Math.round(rec / 24 * 100),
 const pages = Math.ceil(attention.length / 4);
 const pg = Math.min(s.pg || 1, pages);
 const attentionPage = attention.slice((pg - 1) * 4, pg * 4);
-const v = { attentionPage, pg, pages, prevPg: () => set({ pg: Math.max(1, pg - 1) }), nextPg: () => set({ pg: Math.min(pages, pg + 1) }), top, ts, pickMonth: (e) => set({ month: e.target.value }) };
+const v = { endSoon: CONTRACTS.filter((c) => c.endIn <= 45).length, attentionPage, pg, pages, prevPg: () => set({ pg: Math.max(1, pg - 1) }), nextPg: () => set({ pg: Math.min(pages, pg + 1) }), top, ts, pickMonth: (e) => set({ month: e.target.value }) };
 
     return Object.assign(base, v);
   }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Suppliers · ConTrack</title>
+<title>Resources · ConTrack</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -84,7 +84,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .bar{height:6px;background:#E2E8F0;border-radius:99px;overflow:hidden;min-width:80px}
 .bar>span{display:block;height:100%;border-radius:99px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{height:34px;padding:0 14px;border-radius:99px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{height:34px;padding:0 14px;border-radius:10px;border:1px solid #D5D9E4;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#454D63;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:#141A2E;border-color:#141A2E;color:#fff}
 .tabs{display:flex;gap:2px;border-bottom:1px solid #E3E6EE;flex-wrap:wrap}
 .tab{background:none;border:0;font:inherit;font-weight:600;color:#586176;padding:12px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;min-height:44px}
@@ -188,8 +188,8 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <div class="ng"><span class="lbl">Workspace</span></div>
 <a href="Main.dc.html" aria-label="Overview"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span class="lbl">Overview</span></a>
 <div class="ng"><span class="lbl">Records</span></div>
-<a href="Contracts.dc.html" aria-label="Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Contracts</span></a>
-<a href="Suppliers.dc.html" class="on" aria-current="page" aria-label="Suppliers"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Suppliers</span></a>
+<a href="Contracts.dc.html" aria-label="Specific Contracts"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg><span class="lbl">Specific Contracts</span></a>
+<a href="Suppliers.dc.html" class="on" aria-current="page" aria-label="Resources"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span class="lbl">Resources</span></a>
 <div class="ng"><span class="lbl">Operations</span></div>
 <a href="Timesheets.dc.html" aria-label="Timesheets"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span class="lbl">Timesheets</span><span class="cnt lbl">5</span><span class="pip" aria-hidden="true"></span></a>
 <a href="Invoices.dc.html" aria-label="Invoices"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2V2l-3 2-3-2-3 2-3-2-3 2z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span class="lbl">Invoices</span><span class="cnt lbl">3</span><span class="pip" aria-hidden="true"></span></a>
@@ -202,16 +202,14 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <main class="main">
 <header class="hdr">
 <div class="hrow">
-<nav class="bc" aria-label="Breadcrumb"><ol><li><a href="Main.dc.html"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span>Overview</span></a></li><li class="bsep" aria-hidden="true"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li><li><span class="bcur" aria-current="page"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span>Suppliers</span></span></li></ol></nav>
+<nav class="bc" aria-label="Breadcrumb"><ol><li><a href="Main.dc.html"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"></path></svg><span>Overview</span></a></li><li class="bsep" aria-hidden="true"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></li><li><span class="bcur" aria-current="page"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span>Resources</span></span></li></ol></nav>
 <div class="row" style="margin-left: auto; flex: 1 1 320px; justify-content: flex-end">
-<span class="hchip"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>30 Nov 2026 · October Cycle</span>
 
 <button class="hbtn" aria-label="Notifications, 5 new"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="hdot" aria-hidden="true"></span></button>
 </div>
 </div>
 <div class="ph">
-<div><h1>Suppliers</h1></div>
-<div class="row"><a class="btn dk" href="AddSupplier.dc.html"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Supplier</a></div>
+<div><h1>Resources</h1></div>
 </div>
 </header>
 <div class="content">
@@ -225,19 +223,22 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 </div>
 <div class="row">
 <label class="srch" style="width: 280px; flex: none; background: #fff"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search suppliers</span><input type="search" placeholder="Search Supplier, Consultant Or VAT ID"></label>
-<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Supplier</span><select class="in" style="width: 240px" value="{{ ctySel }}" onChange="{{ pickCty }}"><option value="">All Suppliers</option><sc-for list="{{ ctyOpts }}" as="o" hint-placeholder-count="11"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 </div>
+</div>
+<div class="row" style="gap: 12px 24px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #EEF0F5">
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Country</span><select class="in" style="width: 150px" value="{{ coSel }}" onChange="{{ pickCo }}"><option value="">All</option><sc-for list="{{ coOpts }}" as="o" hint-placeholder-count="10"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<label class="fl" style="flex-direction: row; align-items: center; gap: 8px"><span class="lab">Supplier</span><select class="in" style="width: 240px" value="{{ ctySel }}" onChange="{{ pickCty }}"><option value="">All</option><sc-for list="{{ ctyOpts }}" as="o" hint-placeholder-count="11"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
 </div>
 </div>
 
 <section class="card" style="padding: 8px">
 <div class="tw"><table class="t">
-<thead><tr><th>Supplier</th><th>Type</th><th>Country</th><th>VAT ID</th><th class="n">Consultants</th><th class="n">Contracts</th><th class="n">Invoice Mismatches</th></tr></thead>
+<thead><tr><th>Supplier</th><th>Type</th><th>Country</th><th>VAT ID</th><th class="n">Consultants</th><th class="n">Specific Contracts</th></tr></thead>
 <tbody>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
 <tr>
 <td><a class="rl" href="{{ r.href }}">{{ r.name }}</a></td>
-<td><span class="b {{ r.tt }}">{{ r.type }}</span></td><td>{{ r.country }}</td><td class="sm num">{{ r.vat }}</td><td class="n">{{ r.nP }}</td><td class="n">{{ r.nC }}</td><td class="n">{{ r.disc }}</td></tr>
+<td><span class="b {{ r.tt }}">{{ r.type }}</span></td><td>{{ r.country }}</td><td class="sm num">{{ r.vat }}</td><td class="n">{{ r.nP }}</td><td class="n">{{ r.nC }}</td></tr>
 </sc-for>
 </tbody></table></div>
 </section>
@@ -253,7 +254,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 <p class="mut">{{ upDesc }}</p>
 <sc-if value="{{ typeLocked }}" hint-placeholder-val="{{ false }}"><div class="fl"><label for="updtl">Document Type</label><div id="updtl" class="in" aria-readonly="true" style="display: flex; align-items: center; gap: 8px; background: #F4F6FA; color: #141A2E; cursor: default"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A93A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{{ lockLabel }}<span class="mut sm" style="margin-left: auto">Only This Type Can Be Uploaded Here</span></div></div></sc-if><sc-if value="{{ typeFree }}" hint-placeholder-val="{{ true }}"><div class="fl"><label for="updt">Document Type <span style="color: #CC0066">*</span></label><select id="updt" class="in" required="" aria-required="true" value="{{ upType }}" onChange="{{ setUpType }}"><option value="" disabled="">Select document type</option><sc-for list="{{ typeOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></div></sc-if>
 <div class="drop"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CC0066" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg><strong style="color: #141A2E">Drop Files Here Or Browse</strong><span class="sm">PDF, DOCX, XLSX, EML or scanned images · up to 25 MB · several files at once</span></div>
-<div class="fl"><label for="uprec">Match To Record <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
+<div class="fl"><label for="uprec">Match To Specific Contract <span style="color: #CC0066">*</span></label><select id="uprec" class="in" required="" aria-required="true" value="{{ upRec }}" onChange="{{ setUpRec }}"><option value="" disabled="">Select contract</option><option value="014">SC-2026-014 · Northwind Agency · Data Platform Services</option><option value="009">SC-2026-009 · Helios Authority · Cloud Migration Support</option><option value="011">SC-2026-011 · Meridian Bank · Service Desk Modernisation</option><option value="002">SC-2026-002 · Helios Authority · Security Operations</option><option value="017">SC-2026-017 · Aegean Digital Office · Analytics &amp; BI</option></select></div>
 <div class="row" style="justify-content: space-between"><span class="mut sm"><span style="color: #CC0066">*</span> Required</span><div class="row"><button class="btn" onClick="{{ closeUpload }}">Cancel</button><button class="btn p" disabled="{{ cannotProcess }}" style="opacity: {{ procOpacity }}" onClick="{{ processUpload }}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg>Process Document</button></div></div>
 </div>
 </div>
@@ -278,7 +279,7 @@ textarea.in{height:84px;padding:10px 12px;resize:vertical}
 
 <sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
 <div class="botp" role="dialog" aria-label="ConTrack Assistant">
-<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
+<div class="both"><span style="width: 32px; height: 32px; border-radius: 999px; background: #CC0066; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"></path></svg></span><div style="flex: 1"><div style="font-weight: 700">ConTrack Assistant</div><div style="font-size: 12px; color: #AEB6CB">Ask About Specific Contracts, Timesheets Or Invoices</div></div><button class="btn gh sm" style="color: #fff" aria-label="Close assistant" onClick="{{ toggleChat }}"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></div>
 <div class="botm">
 <sc-for list="{{ chatList }}" as="m" hint-placeholder-count="2"><div class="msg" style="align-self: {{ m.al }}; background: {{ m.bg }}; color: {{ m.fg }}; border: {{ m.bd }}">{{ m.t }}</div></sc-for>
 <sc-if value="{{ chatFresh }}" hint-placeholder-val="{{ true }}"><div class="botsug"><sc-for list="{{ chatSug }}" as="q" hint-placeholder-count="3"><button onClick="{{ q.go }}">{{ q.t }}</button></sc-for></div></sc-if>
@@ -351,7 +352,7 @@ class Component extends DCLogic {
       chatOpen: !!s.chatOpen, toggleChat: () => set({ chatOpen: !s.chatOpen }),
       chatList: chatMsgs.map((m) => m.who === 'me' ? { t: m.t, al: 'flex-end', bg: '#172036', fg: '#fff', bd: '0' } : { t: m.t, al: 'flex-start', bg: '#fff', fg: '#141A2E', bd: '1px solid #E3E7EF' }),
       chatFresh: chatMsgs.length === 1,
-      chatSug: ['Which Timesheets Are Overdue?', 'Which Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
+      chatSug: ['Which Timesheets Are Overdue?', 'Which Specific Contracts Are Running Low On Days?', 'Any Invoice Discrepancies?'].map((t) => ({ t, go: () => askBot(t) })),
       chatQ: s.chatQ || '', setChatQ: (e) => set({ chatQ: e.target.value }),
       chatKey: (e) => { if (e.key === 'Enter') askBot(e.target.value); },
       sendChat: () => askBot(s.chatQ),
@@ -389,31 +390,31 @@ const CONTRACTS = [
 });
 
 const S0 = [
- { id:'bp', name:'Brightpath Consulting Ltd', type:'Company', tt:'info', country:'Ireland', vat:'IE9876543T', cons:3, sc:3, vf:'Stored', vt:'ok', contact:'Sean Kelly', inv:24, disc:1,
+ { id:'bp', name:'Brightpath Consulting Ltd', type:'Agency', tt:'info', country:'Ireland', vat:'IE9876543T', cons:3, sc:3, vf:'Stored', vt:'ok', contact:'Sean Kelly', inv:24, disc:1,
    people:[{ini:'EP',n:'Elena Papadaki',sc:'SC-2026-014',po:'PO-2026-0412',rate:'€400/day',st:'Active',tone:'ok', disc:{inv:'INV-BP-2026-118',txt:'Invoiced €450/day vs agreed €400/day · +€900'}, more:[{sc:'SC-2026-003',po:'PO-2026-0377',rate:'€390/day',st:'Ended Jan 2026',tone:'neu',days:180}]},{ini:'NB',n:'Niamh Byrne',sc:'SC-2026-017',po:'PO-2026-0420',rate:'€400/day',st:'Active',tone:'ok'},{ini:'CO',n:'Conor O’Neill',sc:'SC-2026-019',po:'PO-2026-0426',rate:'€415/day',st:'Active',tone:'ok'}],
    docs:['New Foreign Vendor Form – Brightpath.xlsx','Supplier contract – Brightpath – Papadaki.pdf','Supplier contract – Brightpath – Byrne.pdf'] },
- { id:'kv', name:'Kovacs IT Kft', type:'Company', tt:'info', country:'Hungary', vat:'HU12345678', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Anna Kovács', inv:18, disc:1,
+ { id:'kv', name:'Kovacs IT Kft', type:'Agency', tt:'info', country:'Hungary', vat:'HU12345678', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Anna Kovács', inv:18, disc:1,
    people:[{ini:'LW',n:'Lukas Weber',sc:'SC-2026-014',po:'PO-2026-0413',rate:'€410/day',st:'Active',tone:'ok', disc:{inv:'INV-KV-1093',txt:'Invoiced 20 days vs 19 validated · +€410'}, more:[{sc:'SC-2026-016',po:'PO-2026-0424',rate:'€415/day',st:'Active',tone:'ok'}]},{ini:'PS',n:'Péter Szabó',sc:'SC-2026-017',po:'PO-2026-0421',rate:'€405/day',st:'Active',tone:'ok'}],
    docs:['New Foreign Vendor Form – Kovacs IT.xlsx','Supplier contract – Kovacs – Weber.pdf'] },
  { id:'mr', name:'Marco Rossi', type:'Freelancer', tt:'ai', country:'Italy', vat:'IT01234567890', cons:1, sc:1, vf:'Stored', vt:'ok', contact:'Marco Rossi', inv:9, disc:0,
    people:[{ini:'MR',n:'Marco Rossi',sc:'SC-2026-014',po:'PO-2026-0414',rate:'€390/day',st:'Timesheet overdue',tone:'bad'}],
    docs:['New Foreign Vendor Form – M. Rossi.xlsx','Supplier contract – Rossi.pdf'] },
- { id:'nd', name:'Nordlys Data AS', type:'Company', tt:'info', country:'Norway', vat:'NO987654321MVA', cons:4, sc:2, vf:'Stored', vt:'ok', contact:'Ingrid Hansen', inv:30, disc:0,
+ { id:'nd', name:'Nordlys Data AS', type:'Agency', tt:'info', country:'Norway', vat:'NO987654321MVA', cons:4, sc:2, vf:'Stored', vt:'ok', contact:'Ingrid Hansen', inv:30, disc:0,
    people:[{ini:'SL',n:'Sofia Lind',sc:'SC-2026-009',po:'PO-2026-0398',rate:'€395/day',st:'Active',tone:'ok'},{ini:'IS',n:'Ingrid Solberg',sc:'SC-2026-019',po:'PO-2026-0425',rate:'€400/day',st:'Timesheet overdue',tone:'bad'}],
    docs:['New Foreign Vendor Form – Nordlys.xlsx'] },
- { id:'vs', name:'Vistula Software Sp. z o.o.', type:'Company', tt:'info', country:'Poland', vat:'PL5260001234', cons:3, sc:3, vf:'Stored', vt:'ok', contact:'Agnieszka Kowal', inv:21, disc:0,
+ { id:'vs', name:'Vistula Software Sp. z o.o.', type:'Agency', tt:'info', country:'Poland', vat:'PL5260001234', cons:3, sc:3, vf:'Stored', vt:'ok', contact:'Agnieszka Kowal', inv:21, disc:0,
    people:[{ini:'TN',n:'Tomasz Nowak',sc:'SC-2026-011',po:'PO-2026-0401',rate:'€380/day',st:'Active',tone:'ok'}], docs:['New Foreign Vendor Form – Vistula.xlsx'] },
  { id:'af', name:'Ana Ferreira', type:'Freelancer', tt:'ai', country:'Portugal', vat:'PT123456789', cons:1, sc:1, vf:'Missing IBAN', vt:'warn', contact:'Ana Ferreira', inv:8, disc:0,
    people:[{ini:'AF',n:'Ana Ferreira',sc:'SC-2026-011',po:'PO-2026-0402',rate:'€370/day',st:'Timesheet overdue',tone:'bad'}], docs:['New Foreign Vendor Form – A. Ferreira.pdf'] },
- { id:'it', name:'Iberia Tech Partners SL', type:'Company', tt:'info', country:'Spain', vat:'ESB12345678', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Lucía Martín', inv:14, disc:0,
+ { id:'it', name:'Iberia Tech Partners SL', type:'Agency', tt:'info', country:'Spain', vat:'ESB12345678', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Lucía Martín', inv:14, disc:0,
    people:[{ini:'JO',n:'Javier Ortega',sc:'SC-2026-002',po:'PO-2026-0390',rate:'€420/day',st:'Exception',tone:'warn'}], docs:['New Foreign Vendor Form – Iberia Tech.xlsx'] },
- { id:'bc', name:'Baltic Code OÜ', type:'Company', tt:'info', country:'Estonia', vat:'EE101234567', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Kadri Tamm', inv:12, disc:0,
+ { id:'bc', name:'Baltic Code OÜ', type:'Agency', tt:'info', country:'Estonia', vat:'EE101234567', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Kadri Tamm', inv:12, disc:0,
    people:[{ini:'KT',n:'Kadri Tamm',sc:'SC-2026-002',po:'PO-2026-0391',rate:'€430/day',st:'Active',tone:'ok'}], docs:['New Foreign Vendor Form – Baltic Code.xlsx'] },
- { id:'al', name:'Alpine Data GmbH', type:'Company', tt:'info', country:'Austria', vat:'ATU12345678', cons:2, sc:1, vf:'Stored', vt:'ok', contact:'Lukas Huber', inv:10, disc:0,
+ { id:'al', name:'Alpine Data GmbH', type:'Agency', tt:'info', country:'Austria', vat:'ATU12345678', cons:2, sc:1, vf:'Stored', vt:'ok', contact:'Lukas Huber', inv:10, disc:0,
    people:[{ini:'FH',n:'Felix Hofer',sc:'SC-2026-016',po:'PO-2026-0423',rate:'€420/day',st:'Active',tone:'ok'}], docs:['New Foreign Vendor Form – Alpine Data.xlsx'] },
  { id:'cv', name:'Clara Vidal', type:'Freelancer', tt:'ai', country:'France', vat:'FR12345678901', cons:1, sc:1, vf:'Stored', vt:'ok', contact:'Clara Vidal', inv:4, disc:0,
    people:[{ini:'CV',n:'Clara Vidal',sc:'SC-2026-020',po:'PO-2026-0428',rate:'€395/day',st:'Active',tone:'ok'}], docs:['New Foreign Vendor Form – C. Vidal.pdf'] },
- { id:'hn', name:'Hansa Nordic Consulting AB', type:'Company', tt:'info', country:'Sweden', vat:'SE556677889901', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Erik Lund', inv:16, disc:0,
+ { id:'hn', name:'Hansa Nordic Consulting AB', type:'Agency', tt:'info', country:'Sweden', vat:'SE556677889901', cons:2, sc:2, vf:'Stored', vt:'ok', contact:'Erik Lund', inv:16, disc:0,
    people:[{ini:'AL',n:'Astrid Lund',sc:'SC-2026-018',po:'PO-2026-0427',rate:'€410/day',st:'Active',tone:'ok'}], docs:['New Foreign Vendor Form – Hansa Nordic.xlsx'] }
 ];
 const S = S0.map((x) => { const people = x.people.map((p) => { const as = [{ sc: p.sc, po: p.po, rate: p.rate, st: p.st, tone: p.tone, disc: p.disc }].concat(p.more || []).map((a) => { const c = CONTRACTS.find((k) => k.sc === a.sc) || {}; return Object.assign({ hasDisc: false, name: c.name || '', client: c.client || '', days: c.agreed && c.res ? Math.round(c.agreed / c.res) : 220 }, a, { hasDisc: !!a.disc, discInv: a.disc ? a.disc.inv : '', discTxt: a.disc ? a.disc.txt : '' }); }); return Object.assign({}, p, { as, nA: as.length }); });
@@ -422,12 +423,17 @@ const S = S0.map((x) => { const people = x.people.map((p) => { const as = [{ sc:
 const f = s.f || 'all';
 const sel = s.sel || 'bp';
 const ctySel = s.cty || '';
+const coSel = s.co || '';
 const ctyOpts = S.map((x) => x.name).sort();
-const list = (f === 'all' ? S : S.filter((x) => (f === 'co' ? x.type === 'Company' : x.type === 'Freelancer'))).filter((x) => !ctySel || x.name === ctySel);
-const rows = list.map((x) => Object.assign({}, x, { href: x.type === 'Freelancer' ? 'SupplierFreelancer.dc.html' : 'SupplierDetail.dc.html' }));
-const filters = [['all','All',S.length],['co','Companies',S.filter((x) => x.type === 'Company').length],['fr','Freelancers',S.filter((x) => x.type === 'Freelancer').length]]
+const list = (f === 'all' ? S : S.filter((x) => (f === 'co' ? x.type === 'Agency' : x.type === 'Freelancer'))).filter((x) => !ctySel || x.name === ctySel).filter((x) => !coSel || x.country === coSel);
+const FREECO = { mr: 'MR Data Solutions S.r.l.', af: 'AF Tech Unipessoal Lda', cv: 'Vidal Conseil SASU' };
+const REFS = { nd: ['Marco Rossi'], bp: ['Clara Vidal'] };
+const REFBY = { mr: 'Nordlys Data AS · SC-2026-014', cv: 'Brightpath Consulting Ltd · SC-2026-020' };
+const rows = list.map((x) => { const sub = x.type === 'Freelancer' ? 'Company: ' + (FREECO[x.id] || '—') + (REFBY[x.id] ? ' · Referred by ' + REFBY[x.id] : '') : (REFS[x.id] ? '+ ' + REFS[x.id].length + ' referred freelancer' + (REFS[x.id].length > 1 ? 's' : '') + ' (' + REFS[x.id].join(', ') + ')' : '');
+  return Object.assign({}, x, { href: x.type === 'Freelancer' ? 'SupplierFreelancer.dc.html' : 'SupplierDetail.dc.html', hasSub: !!sub, subTxt: sub }); });
+const filters = [['all','All',S.length],['co','Agencies',S.filter((x) => x.type === 'Agency').length],['fr','Freelancers',S.filter((x) => x.type === 'Freelancer').length]]
   .map(([k, label, count]) => ({ label, count, cls: f === k ? 'on' : '', pick: () => set({ f: k }) }));
-const v = { rows, filters, ctySel, ctyOpts, pickCty: (e) => set({ cty: e.target.value }) };
+const v = { rows, filters, ctySel, ctyOpts, pickCty: (e) => set({ cty: e.target.value }), coSel, coOpts: Array.from(new Set(S.map((x) => x.country))).sort(), pickCo: (e) => set({ co: e.target.value }) };
 
     return Object.assign(base, v);
   }
